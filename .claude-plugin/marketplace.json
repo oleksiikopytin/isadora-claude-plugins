@@ -1,0 +1,11 @@
+{
+  "name": "isadora-tools",
+  "owner": { "name": "Isadora" },
+  "plugins": [
+    {
+      "name": "isadora-website",
+      "source": "./plugins/isadora-website",
+      "description": "Step-by-step help to connect and start working with the Isadoradev26 website."
+    }
+  ]
+}
