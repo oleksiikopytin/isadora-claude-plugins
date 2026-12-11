@@ -1,0 +1,30 @@
+# Isadora plugins: rules for writing skills
+
+Skills live at `plugins/isadora-website/skills/<skill-name>/SKILL.md`.
+
+## Every skill that uses the website tools starts with this guard
+
+Put this section first, right after the `# Title`, word for word:
+
+```markdown
+## Before you start
+
+- If the website connector tools are not available, tell the user the website isn't connected yet and use the **connect-website** skill first.
+- If the connector is there but turned off, ask the user to turn it on under **+ > Connectors**.
+```
+
+Without it, a skill tries to work without the connector and fails in confusing ways.
+
+- Don't name a specific site (e.g. Isadoradev26) in the guard. The connector is named after each client's site (`<Site> MCP`), so a site name would stop the guard from matching other clients' connectors.
+- Only **connect-website** itself has no guard.
+- Skills that only explain things can offer to connect instead of stopping (see **what-can-you-do**).
+
+## Also in every website skill
+
+- Add a `| Key rejected (401) | The key may have expired. Use the **connect-website** skill to create a new one. |` row to `## If something goes wrong`.
+- Show changes and get the user's yes before saving. Never delete. Never ask for passwords or keys in the chat.
+- Add the new skill to the menu in **what-can-you-do** and to both tables in `README.md`.
+
+## Releasing
+
+Raise `version` in `plugins/isadora-website/.claude-plugin/plugin.json` with every change to the plugin.

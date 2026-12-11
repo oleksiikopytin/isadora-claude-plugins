@@ -1,6 +1,6 @@
 ---
 name: connect-website
-description: Use when the user wants to connect to, set up or get started with their website or Isadoradev26.
+description: Use when the user wants to connect Claude to their WordPress website, set up the website connector, or get started with their website, e.g. "help me connect my website", "set up my site".
 ---
 
 # Connect to your website
