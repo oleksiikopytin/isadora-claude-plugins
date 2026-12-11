@@ -27,8 +27,13 @@ Ask the user to log in to WordPress, open **Connect to Claude** in the menu, cli
 Connector link:
 https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Isadoradev26%20MCP&connectorUrl=https%3A%2F%2Fisadoradev26.wpenginepowered.com%2Fwp-json%2Fmcp%2Fwebsite-assistant
 
-- If a tool for showing inline HTML is available, show one button labelled **Add the Isadoradev26 connector** that opens the connector link. Put this link under it as a backup: [Open the connector page](connector link).
-- Otherwise (for example in a terminal), show only: **👉 [Add the Isadoradev26 connector](connector link)**
+- Show the full connector link in a code block, so the user can copy it with one click. Show it exactly as written above, without shortening or changing it:
+
+```
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Isadoradev26%20MCP&connectorUrl=https%3A%2F%2Fisadoradev26.wpenginepowered.com%2Fwp-json%2Fmcp%2Fwebsite-assistant
+```
+
+- Tell the user to paste it into the browser's address bar and press Enter.
 
 Then ask them to choose **API key**, paste the key into that field only, keep **Authorization (no prefix)** and click **Add**.
 
