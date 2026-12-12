@@ -14,7 +14,7 @@ description: Use when the user wants to connect Claude to their WordPress websit
 
 ## Before the steps
 
-- If website connector tools are available (a connector named like *<Site> MCP*, e.g. with start_web), check with a read-only request. If it works, say **✅ Connected** and offer onboarding (start_web, if present).
+- If website connector tools are available (a connector named like *<Site> MCP*, e.g. with site_overview or start_web), check with a read-only request. If it works, say **✅ Connected** and continue with the **onboarding** skill.
 - If the connector exists but is off, ask the user to turn it on under **+ > Connectors**.
 - Otherwise, follow the four steps.
 
@@ -55,7 +55,7 @@ Then ask them to choose **API key**, paste the key into that field only, keep **
 
 ## Step 4 of 4 · Check the connection ✅
 
-Check with a read-only request. Do not say it is connected until a tool call succeeds.
+Check with a read-only request. Do not say it is connected until a tool call succeeds. Once it works, continue with the **onboarding** skill to show the user what they can do.
 
 ## If something goes wrong 🛠️
 

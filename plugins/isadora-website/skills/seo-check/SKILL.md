@@ -1,6 +1,6 @@
 ---
 name: seo-check
-description: Use when the user wants to check or improve how a page or post shows up in Google and other search engines, or asks why a page isn't found, e.g. "check SEO of our Services page", "how can we rank better?", "is our home page good for Google?".
+description: Use when the user wants to check or improve how a page or post shows up in Google and other search engines, or asks why a page isn't found, e.g. "check SEO of our Services page", "how can we rank better?", "is our home page good for Google?". To improve the text of many pages, or check links and facts, use **content-health** instead.
 ---
 
 # Check a page for search engines

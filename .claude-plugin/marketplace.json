@@ -7,7 +7,7 @@
     {
       "name": "isadora-website",
       "source": "./plugins/isadora-website",
-      "description": "Connect to your WordPress website and work with it in plain words: change text, and more."
+      "description": "Connect to your WordPress website and work with it in plain words: change text, write posts, check links and facts, and keep your content up to date."
     }
   ]
 }

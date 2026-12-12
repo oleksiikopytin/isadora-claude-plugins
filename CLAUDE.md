@@ -17,13 +17,13 @@ Without it, a skill tries to work without the connector and fails in confusing w
 
 - Don't name a specific site (e.g. Isadoradev26) in the guard. The connector is named after each client's site (`<Site> MCP`), so a site name would stop the guard from matching other clients' connectors.
 - Only **connect-website** itself has no guard.
-- Skills that only explain things can offer to connect instead of stopping (see **what-can-you-do**).
+- Skills that only explain things can offer to connect instead of stopping (see **onboarding**).
 
 ## Also in every website skill
 
 - Add a `| Key rejected (401) | The key may have expired. Use the **connect-website** skill to create a new one. |` row to `## If something goes wrong`.
 - Show changes and get the user's yes before saving. Never delete. Never ask for passwords or keys in the chat.
-- Add the new skill to the menu in **what-can-you-do** and to both tables in `README.md`.
+- Add the new skill to the menu in **onboarding** (Step 3 and the follow-up table) and to both tables in `README.md`.
 
 ## Releasing
 

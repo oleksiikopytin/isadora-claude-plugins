@@ -1,6 +1,6 @@
 ---
 name: weekly-summary
-description: Use when the user asks for an overview or report of their website, e.g. "what happened on the site this week?", "weekly summary", "what needs my attention?", "give me a site update".
+description: Use when the user asks for an overview or report of their website, e.g. "what happened on the site this week?", "weekly summary", "give me a site update". For a full check of content that needs attention, use **content-health** instead.
 ---
 
 # Weekly website summary
@@ -51,7 +51,7 @@ Use this shape, keeping only sections with something in them:
 >
 > **Next step:** Shall I publish the *Spring workshop* draft or update the *Summer sale* page?
 
-End with one or two suggested next steps the user can say yes to, using the matching skill: **write-post** to finish or publish a draft, **edit-page-text** to fix out-of-date text, **site-notice** to remove a notice, **seo-check** for a full check.
+End with one or two suggested next steps the user can say yes to, using the matching skill: **write-post** to finish or publish a draft, **edit-page-text** to fix out-of-date text, **site-notice** to remove a notice, **seo-check** for a full check of one page, **content-health** to check facts, links or content that needs attention.
 
 If nothing happened in the period, say so in one friendly line and suggest one useful thing to do, e.g. writing a short news post.
 

@@ -10,13 +10,14 @@ Work with your WordPress website by chatting with Claude, in plain words.
 4. Install **isadora-website**.
 5. Ask Claude: "Help me connect my website".
 
-Claude will guide you step by step: your site address, your personal key, and adding the connector. You only do this once.
+Claude will guide you step by step: your site address, your personal key, and adding the connector. You only do this once. Once connected, Claude gives you a short tour of your site and what you can ask.
 
 ## What you can ask
 
 | Task | Try saying |
 |---|---|
 | See what's possible | "What can you do with my website?" |
+| Interactive welcome card with buttons | "Show me the interactive overview" |
 | Change text on a page | "Change our phone number on the Contacts page" |
 | Update details everywhere | "We moved to 12 Shevchenko Street, update the address everywhere" |
 | Write a post or news item | "Write a short post: we're closed from December 31 to January 2" |
@@ -26,11 +27,18 @@ Claude will guide you step by step: your site address, your personal key, and ad
 | Check a page for Google | "Check the SEO of our Services page" |
 | Social media posts | "Make a Facebook and Instagram post from our latest article" |
 | Weekly overview | "What happened on the site this week?" |
+| Find broken links | "Can you check if there are any broken links?" |
+| Find content that needs attention | "Which pages haven't been updated in a long time?" |
+| Check facts are still correct | "Is any information on our website outdated?" |
+| Improve existing content | "Help me improve the content on our website" |
+
+The content checks (links, facts, content that needs attention, improving text) work once an administrator turns them on in WordPress under **Settings → Website Assistant → Content freshness**.
 
 ## Safe by default
 
 - Claude shows every change before saving and waits for your yes.
 - New posts are saved as drafts first. Nothing is published without your yes.
+- Fixes from a content check go on the live page only after your yes, or into a draft copy if you'd rather review first. Every change can be undone.
 - Claude never deletes pages, posts or photos.
 - Claude never asks for passwords or keys in the chat.
 
@@ -39,7 +47,7 @@ Claude will guide you step by step: your site address, your personal key, and ad
 | Skill | What it does |
 |---|---|
 | connect-website | Connects Claude to your website |
-| what-can-you-do | Shows what you can ask, with examples |
+| onboarding | Shows what you can ask, with examples, or an interactive welcome card |
 | edit-page-text | Changes text on pages and posts |
 | write-post | Writes posts and saves them as drafts |
 | undo-change | Restores an earlier version of a page or post |
@@ -48,10 +56,14 @@ Claude will guide you step by step: your site address, your personal key, and ad
 | seo-check | Checks a page for search engines and suggests fixes |
 | social-post | Turns website content into social media posts |
 | weekly-summary | Gives a short overview of the site |
+| content-health | Finds broken links, outdated facts and content that needs attention, and suggests improvements |
+
+Some skills keep detailed steps in a `references/` folder next to their `SKILL.md` (for example, one file per check in **content-health**).
 
 ## For maintainers
 
 - Each skill is a folder at `plugins/isadora-website/skills/<skill-name>/SKILL.md`.
 - Raise `version` in `plugins/isadora-website/.claude-plugin/plugin.json` with every change, so users get the update.
 - Skills that need the website must start with the **Before you start** guard from `CLAUDE.md`, which sends the user to **connect-website** if the connector isn't available.
+- Add every new skill to the menu in **onboarding** and to both tables in this README.
 - Never put keys or other secrets in this repository.
