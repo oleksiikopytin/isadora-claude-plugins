@@ -37,7 +37,7 @@ The content checks (links, facts, content that needs attention, improving text) 
 ## Safe by default
 
 - Claude shows every change before saving and waits for your yes.
-- New posts are saved as drafts first. Nothing is published without your yes.
+- New posts are saved as drafts. Claude never publishes: you publish in WordPress when you're happy with it.
 - Fixes from a content check go on the live page only after your yes, or into a draft copy if you'd rather review first. Every change can be undone.
 - Claude never deletes pages, posts or photos.
 - Claude never asks for passwords or keys in the chat.
@@ -50,9 +50,9 @@ The content checks (links, facts, content that needs attention, improving text) 
 | onboarding | Shows what you can ask, with examples, or an interactive welcome card |
 | edit-page-text | Changes text on pages and posts |
 | write-post | Writes posts and saves them as drafts |
-| undo-change | Restores an earlier version of a page or post |
+| undo-change | Puts back earlier text, or guides you to restore an earlier version in WordPress |
 | site-notice | Adds or removes temporary notices |
-| add-photos | Adds photos and writes their descriptions |
+| add-photos | Places photos from your site on pages and posts, and writes their descriptions |
 | seo-check | Checks a page for search engines and suggests fixes |
 | social-post | Turns website content into social media posts |
 | weekly-summary | Gives a short overview of the site |
@@ -60,10 +60,29 @@ The content checks (links, facts, content that needs attention, improving text) 
 
 Some skills keep detailed steps in a `references/` folder next to their `SKILL.md` (for example, one file per check in **content-health**).
 
+## Client plugins
+
+Skills made for one client's site live in their own plugin, so **isadora-website** stays the same for everyone. Install a client plugin together with **isadora-website**.
+
+### isadora-aps (pilot)
+
+| Task | Try saying |
+|---|---|
+| Update figures after a rule change | "The 2027 Social Security wage base is out, update our site" |
+| Year-end check of payroll and tax figures | "Is our year-end content ready for January?" |
+| Turn a customer win into a Case Study | "Make a case study from these call notes" |
+
+| Skill | What it does |
+|---|---|
+| regulation-watch | Finds old payroll, tax and HR figures across the site, checks them against official sources, and fixes them live or as draft copies for compliance review |
+| case-study-builder | Writes a Case Study in the site's own layout from notes and saves it as a draft |
+
+See `plugins/isadora-aps/README.md` for setup.
+
 ## For maintainers
 
-- Each skill is a folder at `plugins/isadora-website/skills/<skill-name>/SKILL.md`.
-- Raise `version` in `plugins/isadora-website/.claude-plugin/plugin.json` with every change, so users get the update.
+- Each skill is a folder at `plugins/<plugin>/skills/<skill-name>/SKILL.md`: general skills in `isadora-website`, client-only skills in that client's plugin (e.g. `isadora-aps`).
+- Raise `version` in that plugin's `.claude-plugin/plugin.json` with every change, so users get the update.
 - Skills that need the website must start with the **Before you start** guard from `CLAUDE.md`, which sends the user to **connect-website** if the connector isn't available.
 - Add every new skill to the menu in **onboarding** and to both tables in this README.
 - Never put keys or other secrets in this repository.

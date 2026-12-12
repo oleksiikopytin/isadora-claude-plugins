@@ -8,6 +8,11 @@
       "name": "isadora-website",
       "source": "./plugins/isadora-website",
       "description": "Connect to your WordPress website and work with it in plain words: change text, write posts, check links and facts, and keep your content up to date."
+    },
+    {
+      "name": "isadora-aps",
+      "source": "./plugins/isadora-aps",
+      "description": "Extra skills for the APS Payroll website: keep payroll, tax and HR figures current when rules change, and turn customer wins into case studies. Install together with isadora-website."
     }
   ]
 }

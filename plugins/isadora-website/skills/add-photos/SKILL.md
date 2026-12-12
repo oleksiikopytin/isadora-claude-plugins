@@ -9,7 +9,15 @@ description: Use when the user wants to add, replace or describe photos or image
 
 - If the website connector tools are not available, tell the user the website isn't connected yet and use the **connect-website** skill first.
 - If the connector is there but turned off, ask the user to turn it on under **+ > Connectors**.
-- Check what the connector tools can do with photos: upload a new photo, find photos already on the site, place a photo on a page or post, set a photo's description. Offer only what is possible.
+- Check what the connector tools can do with photos, and offer only what is possible. With the current website tools:
+
+  | Can do | Can't do |
+  |---|---|
+  | Find photos already on the site (`site_find_media`) and show their names and descriptions | Upload a photo sent in the chat |
+  | Use a photo already on the site as the main photo of a **new** draft (`site_create_draft`) | Change the main photo of a page or post that already exists |
+  | Put a photo already on the site into the text of a page or post, with its description (`site_update_post`) | Change the description saved with the photo itself, for the whole site |
+
+  If the tools offer more than this (for example an upload tool), use it.
 
 ## Style
 
@@ -27,11 +35,10 @@ Work out from the user's message, and ask only for what is missing:
 
 ## Step 2 · Get the photo onto the site
 
-- **Photo sent in the chat**: upload it if the tools can. Give it a clear file name in plain words, e.g. `team-kyiv-office.jpg`.
-- **Photo already on the site**: find it by name or description. If several match, show a short list with names and dates and ask which one.
-- **Can't upload from the chat**: say so plainly. Ask the user to upload it on the site themselves (in WordPress, **Media → Add New**), then tell you its name, and continue from there.
+- **Photo already on the site**: find it with `site_find_media` by name or description. If several match, show a short list with names and dates and ask which one.
+- **Photo sent in the chat**: upload it only if the tools can. Usually they can't. Then say so plainly, and ask the user to upload it in WordPress (**Media → Add New**) with a clear file name in plain words, e.g. `team-kyiv-office.jpg`. Ask them to tell you the name, then continue from there.
 
-Before uploading, check the photo is suitable: not blurry or very small. If it is, say so and ask whether to use it anyway. Never upload photos that look like private documents, IDs or other people's personal data without asking first.
+If you can see the photo (e.g. it was sent in the chat), check it's suitable: not blurry or very small. If it is, say so and ask whether to use it anyway. Never put photos that look like private documents, IDs or other people's personal data on the site without asking first.
 
 ## Step 3 · Write a description
 
@@ -56,6 +63,9 @@ If the page is published, say the photo will be live once saved.
 ## Step 5 · Place it
 
 - Place the photo only after the user's yes.
+- **In the text of a page or post**: with `site_update_post`, insert the photo at the agreed place as an image with its address from `site_find_media` and the description from Step 3. Use a `replacements` change anchored on the nearby text. The first call shows a preview; save with the token after the yes. This works only for pages whose main text the tools can change: kinds of content ticked for checks, and pages not built entirely from page sections.
+- **As the main photo of a new draft**: pass its ID as `featured_image` to `site_create_draft` (see **write-post**).
+- **As the main photo of an existing page or post**: the tools can't do this. Give the photo's name and say where to set it in WordPress (**Featured image** in the page editor).
 - Change only what was agreed. Keep the rest of the page exactly as it was.
 - When replacing a photo, don't delete the old photo from the site: just swap it on the page.
 - After saving, read the page again to check the photo is there with its description.
@@ -65,10 +75,16 @@ If the page is published, say the photo will be live once saved.
 
 If the user asks to fix photo descriptions on a page or the whole site:
 
-1. Find photos without a description (on that page, or the most recent ones on the site, up to 20 at a time).
+1. Find photos without a description:
+   - **on a page or post**: read it with `site_content_get` and look for images in its text with an empty or missing description;
+   - **across the site**: `site_find_media` shows each photo's saved description. Report the most recent ones without one, up to 20 at a time.
 2. Suggest a description, in a short numbered list, only for photos you can actually see (for example, ones sent in the chat or ones the tools let you view). Never write a description from the file name, page text or surroundings alone. For photos you can't see, list them and ask the user what each shows.
 3. Ask the user to approve all, or pick which ones.
-4. Save only the approved descriptions, then confirm how many were updated.
+4. Save only the approved descriptions:
+   - **photos in a page's text**: add the description to each image with `site_update_post` (preview, then save after the yes);
+   - **the description saved with the photo itself**: the current tools can't change it. Give the user a short list (photo name → description) to paste in WordPress (**Media**, open the photo, **Alternative text**).
+
+   Then confirm what was updated and what is left for them.
 
 ## Never
 
@@ -84,6 +100,6 @@ If the user asks to fix photo descriptions on a page or the whole site:
 |---|---|
 | Photo too large or wrong format | Say so and ask for a JPG or PNG under about 5 MB, or a smaller version. |
 | Upload not possible from the chat | Ask the user to upload it in WordPress (**Media → Add New**) and tell you the file name. |
-| Page can't be edited safely (e.g. built with a page builder) | Say so, and suggest the site administrator places it. You can still upload the photo and set its description. |
+| Page can't be edited safely (e.g. built from page sections or a page builder) | Say so, and suggest the site administrator places it. Give the photo's name and the description to use. |
 | Not allowed (403) | The user's account may not have permission. Ask them to check with the site administrator. |
 | Key rejected (401) | The key may have expired. Use the **connect-website** skill to create a new one. |

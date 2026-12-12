@@ -50,15 +50,21 @@ Make any changes the user asks for and show the updated parts.
 
 - Save the post as a **draft**. Never publish in this step.
 - Set the title, text, summary, category and tags.
-- If the user sent photos, add them following the **add-photos** skill (it uploads them and writes their descriptions). If photos can't be added, say so and suggest adding them on the site.
-- After saving, read the post back to check it saved correctly.
+- For the main photo, follow the **add-photos** skill. The tools can use a photo that is already on the site as the post's main photo. They can't upload a photo sent in the chat: ask the user to upload it in WordPress (**Media → Add New**) first and tell you its name, or add it themselves after saving.
+- After saving, check the result: read the post back if the tools can read this kind of content. Otherwise check what the save returned.
 - Share the preview link and say it is not visible to visitors yet.
 
 ## Step 5 · Publish (only when asked)
 
-- Publish only after a clear yes, such as "publish it". "Looks good" alone is not enough: ask "Shall I publish it now?"
-- If the user wants it published later, schedule it for the date and time they give, and repeat that date and time back.
-- After publishing, share the live link.
+The website tools save new posts only as drafts. They can't publish or schedule. Someone with permission publishes in WordPress, which also gives the site owner a final check.
+
+When the user wants it published:
+
+- Give the edit link and say: open it, check the post, and click **Publish**.
+- To publish later, they can set the date and time next to **Publish immediately** (or **Publish** → the date, depending on the editor) and click **Schedule**. Repeat the date and time they want back to them, with the weekday.
+- Never say a post is published or scheduled. You can't see that until it happens. If they ask later, you can check whether it's live by opening its link.
+
+If a future version of the tools can publish, publish only after a clear yes such as "publish it". "Looks good" alone is not enough: ask "Shall I publish it now?" Then share the live link.
 
 ## Never
 
@@ -74,4 +80,4 @@ Make any changes the user asks for and show the updated parts.
 | Not allowed to create or publish (403) | The user's account may not have permission. Ask them to check with the site administrator. The draft text is still in the chat to copy. |
 | Key rejected (401) | The key may have expired. Use the **connect-website** skill to create a new one. |
 | Saving fails | Say the post wasn't saved, nothing changed on the site, and offer to try again. |
-| Photo upload fails | Save the post without the photo and tell the user which photo to add on the site. |
+| Photo can't be added | Save the post without the photo and tell the user which photo to add on the site. |

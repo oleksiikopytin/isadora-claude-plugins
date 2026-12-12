@@ -35,6 +35,14 @@ Offer only the options the connector tools can actually do, and recommend one:
 
 If the site has a special notice or banner feature the tools can use, offer it as the first choice instead.
 
+**Check the home page before offering option 1.** Find it with `site_content_inventory` (`search` for its title), then read it with `site_content_get`. Offer option 1 only if all of these are true:
+
+- pages can be read and changed (pages are ticked for checks, and `canUpdate` is true);
+- the page's main text (`content`) isn't empty;
+- that text is what visitors see at the top of the page.
+
+Many sites build the home page from page sections instead: the main text is empty or unused, and the page is made of extra fields. A notice added to the main text of such a page would not show. In that case, say so in one line, and recommend a news post (option 2). Also mention that the site's developer can add a banner area the assistant can use later.
+
 ## Step 3 · Write and show the notice
 
 Write it short: one or two sentences, with the dates and the most important detail. Example:
@@ -45,6 +53,7 @@ Show where it will go and ask: "Shall I add this to the top of your home page?" 
 
 ## Step 4 · Add it
 
+- Add the notice with `site_update_post`, as a `replacements` change that puts it before the first piece of the page's text. The first call shows a preview; save with the token after the user's yes.
 - Add only the notice. Keep everything else on the page exactly as it was.
 - Make the notice easy to find later: keep it as one separate piece at the top of the page, and put a hidden marker right before it and right after it, with the end date in `YYYY-MM-DD` form:
 
@@ -70,7 +79,7 @@ Show where it will go and ask: "Shall I add this to the top of your home page?" 
 3. Remove only the notice and its markers. Keep everything else exactly as it was.
 4. Read the page again to check, and confirm with a link.
 
-If the notice was a news post, don't delete it. Ask whether to leave it as is (old news is fine) or change it to a draft so visitors no longer see it.
+If the notice was a news post, don't delete it. Old news is usually fine to leave as is. If the user wants visitors to stop seeing it, the tools can't unpublish posts. Give the post's edit link and say: open it, and next to **Status** choose **Draft** (or click **Switch to Draft**), then **Update**. Alternatively, offer to add a line at the top of the post, e.g. *"Update: we're open as usual again."*
 
 ## Never
 

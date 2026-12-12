@@ -81,6 +81,11 @@ Show a short menu. Include only groups and items that really work right now: che
 - Check a page for Google: *"Check how our Services page looks in Google"*
 - Weekly overview: *"What happened on the site this week?"*
 
+**🧩 Made for your site** (only skills from a client plugin made for this site, if one is installed)
+- One item per such skill, in plain words, with an example sentence taken from that skill's own description.
+
+Leave this group out if no such skill is installed.
+
 If content checks are turned off (`freshness.enabled` is false), leave out that group. If the user asks about it, say an administrator can turn it on in **Settings → Website Assistant** (link: `freshness.settingsUrl`).
 
 ### Step 4 · Suggest a first step
@@ -94,7 +99,7 @@ End with: *"Or just tell me what you need in your own words. I'll always show yo
 Tell the user once, in plain words:
 
 - You show every change before saving it, and wait for their yes.
-- New content is saved as a draft. Nothing is published without their yes.
+- New content is saved as a draft. You never publish it: they publish it themselves in WordPress when they're happy with it.
 - You never delete anything and never ask for passwords or keys in the chat.
 
 ### Optional · The visual overview
@@ -109,7 +114,7 @@ If the user is in Claude on the web or the desktop app, you may add one short li
 | "How do I … in WordPress?" | Search the help articles (`site_help_article`), read the best one and walk the user through its steps. If there is none, say so, answer from what you know about the site, and suggest adding an article (link `helpNewUrl`). |
 | "What are our writing rules?" | Summarise `guidelines` in five short points. |
 | A number from your suggestions | Do that suggestion. |
-| Anything else | Use the matching skill: **content-health**, **edit-page-text**, **write-post**, **undo-change**, **site-notice**, **add-photos**, **seo-check**, **social-post**, **weekly-summary**. |
+| Anything else | Use the matching skill: **content-health**, **edit-page-text**, **write-post**, **undo-change**, **site-notice**, **add-photos**, **seo-check**, **social-post**, **weekly-summary**, or a skill from a client plugin made for this site, if one is installed. |
 
 ## Never
 
