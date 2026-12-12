@@ -24,6 +24,10 @@ Then:
 - Number suggestions 1, 2, 3 in the chat. Keep their saved IDs (F1, R2, L3…) to yourself, and use them with the tools. Mention an ID only if the user uses one.
 - Check a few pages at a time and show results as you go. Never make the user wait for a long silent run.
 
+## Text inside page sections
+
+Many pages are built from page sections, not only from the main text. If `site_content_get` returns `sectionTexts`, check that text too, and quote it exactly in suggestions, like any other text. Use `field: "any"` when the text is in a section. The server finds it and applies the suggestion there. If there is no `sectionTexts`, the server is older: suggestions can only change the main text, title and summary. For text elsewhere, give the user the exact text to change and where.
+
 ## Pick the check
 
 The user doesn't need to know these names. Work out the check from their words, then **read the matching reference file before you start** and follow it.
@@ -67,6 +71,7 @@ After any check, show the suggestions and ask what to do with each. Offer these 
 
 1. **Fix it on the live page.** Call `site_update_post` with the suggestion IDs in `items`. The first call changes nothing: it returns the difference and a confirmation token. Show it as a short **Now / New** pair per change, and say the page is live so the change shows right away. **Only after the user's yes**, call again with the same `items`, the `preview_token` and `expected_modified` (the `version` from `site_content_get`). Then give the link to the page and say the change can be undone (the earlier version is saved; the **undo-change** skill can put it back).
 2. **Make a draft copy to review first.** `site_create_draft` with `source_id` and `items`. The live page stays as it is. Give the edit and preview links.
+   - If someone else approves changes (a manager, an editor, compliance), offer to **send it for review**, if the tool offers a `status` option: add `status: "pending"` and a short `review_note` saying what changed and why, with the sources. The copy then waits under **Pending** in WordPress, with the note shown at the top of its editor.
 3. **Skip it.** `site_content_mark_items` with `status: "rejected"`. Say it won't come up again.
 4. **Leave this page out of future checks.** Only when the user asks, or says the information will never change: `site_content_exclude` with their reason. It can be taken back any time.
 

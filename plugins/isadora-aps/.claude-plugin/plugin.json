@@ -1,5 +1,5 @@
 {
   "name": "isadora-aps",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Extra skills for the APS Payroll website: keep payroll, tax and HR figures current when rules change, and turn customer wins into case studies. Install together with isadora-website."
 }

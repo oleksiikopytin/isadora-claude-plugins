@@ -28,8 +28,9 @@ If the user says "everywhere" or the change is about details that often appear o
 
 ## Step 2 · Find it
 
-- Find the page or post by its title. If several match, show a short numbered list of titles and ask which one.
-- Read the current content and find the exact text. If the text isn't there, say so and show the closest match you found. Don't guess.
+- Find the page or post by its title (`site_content_inventory` with `search`). If several match, show a short numbered list of titles and ask which one.
+- Read it with `site_content_get` and find the exact text. Look in the main text (`content`), and also in `sectionTexts` if there is one: pages built from sections keep most of their text there. If the text isn't there, say so and show the closest match you found. Don't guess.
+- For "everywhere", search every kind of content the tools can read, and read each result to confirm the exact text.
 
 ## Step 3 · Show before and after
 
@@ -45,6 +46,10 @@ For several places, show one short before/after per page and ask once for all of
 
 ## Step 4 · Save
 
+- Save with `site_update_post`, using `changes` → `replacements`. Use exact text found once, with `field: "any"` when the text is in a page section.
+  1. The first call returns a preview and a token. If it differs from what you showed, show it again.
+  2. After the yes, call again with the `preview_token` and `expected_modified` (the `version` from `site_content_get`).
+- If the tools say the text is in a part of the page they can't change (an older website plugin, or a kind of content not ticked for checks), say so. Give the exact old and new text and the page's edit link, so it can be changed in WordPress.
 - Change only the agreed text. Keep everything else on the page exactly as it was, including formatting, links, images and layout.
 - If the page is published, the change goes live once saved: say this in the question in Step 3.
 - Don't change the page title, address (URL), status or anything else unless the user asked.

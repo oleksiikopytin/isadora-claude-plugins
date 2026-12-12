@@ -27,6 +27,7 @@ Claude will guide you step by step: your site address, your personal key, and ad
 | Check a page for Google | "Check the SEO of our Services page" |
 | Social media posts | "Make a Facebook and Instagram post from our latest article" |
 | Weekly overview | "What happened on the site this week?" |
+| Report of changes for a review | "List everything we changed this month, with sources" |
 | Find broken links | "Can you check if there are any broken links?" |
 | Find content that needs attention | "Which pages haven't been updated in a long time?" |
 | Check facts are still correct | "Is any information on our website outdated?" |
@@ -38,7 +39,7 @@ The content checks (links, facts, content that needs attention, improving text) 
 
 - Claude shows every change before saving and waits for your yes.
 - New posts are saved as drafts. Claude never publishes: you publish in WordPress when you're happy with it.
-- Fixes from a content check go on the live page only after your yes, or into a draft copy if you'd rather review first. Every change can be undone.
+- Fixes from a content check go on the live page only after your yes, or into a draft copy, which can be sent to a reviewer first. Every change can be undone, and every change made with Claude is listed in the change report.
 - Claude never deletes pages, posts or photos.
 - Claude never asks for passwords or keys in the chat.
 
@@ -50,12 +51,13 @@ The content checks (links, facts, content that needs attention, improving text) 
 | onboarding | Shows what you can ask, with examples, or an interactive welcome card |
 | edit-page-text | Changes text on pages and posts |
 | write-post | Writes posts and saves them as drafts |
-| undo-change | Puts back earlier text, or guides you to restore an earlier version in WordPress |
+| undo-change | Puts back earlier text or a whole earlier version, with a preview first |
 | site-notice | Adds or removes temporary notices |
 | add-photos | Places photos from your site on pages and posts, and writes their descriptions |
 | seo-check | Checks a page for search engines and suggests fixes |
 | social-post | Turns website content into social media posts |
 | weekly-summary | Gives a short overview of the site |
+| change-report | Lists the changes made with Claude, with before/after, sources and who confirmed them, for a review or sign-off (needs a website plugin with the change log) |
 | content-health | Finds broken links, outdated facts and content that needs attention, and suggests improvements |
 
 Some skills keep detailed steps in a `references/` folder next to their `SKILL.md` (for example, one file per check in **content-health**).
@@ -74,7 +76,7 @@ Skills made for one client's site live in their own plugin, so **isadora-website
 
 | Skill | What it does |
 |---|---|
-| regulation-watch | Finds old payroll, tax and HR figures across the site, checks them against official sources, and fixes them live or as draft copies for compliance review |
+| regulation-watch | Finds old payroll, tax and HR figures across the site, checks them against official sources, and fixes them live or sends draft copies for compliance review, including text inside page sections, and gives a change log for sign-off |
 | case-study-builder | Writes a Case Study in the site's own layout from notes and saves it as a draft |
 
 See `plugins/isadora-aps/README.md` for setup.

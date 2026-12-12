@@ -28,7 +28,7 @@ This check only reads the page. Change nothing.
 Check these, and note only real problems:
 
 1. **Google title**: is there a clear title that includes the search phrase, about 50–60 characters?
-2. **Short text under the title in Google**: is there one, about 120–155 characters, describing the page and inviting a click? (If the site uses an SEO plugin such as Yoast or Rank Math and the tools can read its fields, use those.)
+2. **Short text under the title in Google**: is there one, about 120–155 characters, describing the page and inviting a click? (If `site_content_get` returns `seo`, use its `shownTitle` and `shownDescription` for checks 1 and 2: that is what Google gets.)
 3. **Main heading**: is there one clear main heading on the page that matches the topic?
 4. **Text**: does the page say clearly, early on, what it offers, for whom and where? Is the search phrase used naturally? Is there enough text (pages under about 150 words are often too thin)?
 5. **Subheadings**: are longer texts broken into sections with subheadings?
@@ -54,7 +54,10 @@ Ask: "Would you like me to make these changes?" Let the user pick which ones.
 
 - For text changes, use the **edit-page-text** rules: show before and after, save only after a yes, change only what was agreed.
 - For photo descriptions, use the **add-photos** skill.
-- For the title and short text shown in Google, change them only if the tools can set them (often through an SEO plugin). If they can't, give the user the exact text to paste in WordPress and say where: in the SEO box under the page editor, if the site has an SEO plugin. If it has none, say the site administrator may need to add one.
+- For the title and short text shown in Google:
+  - If `site_content_get` returns `seo`, the tools can change them: use `site_update_post` with `changes.seo` (`title`, `description`). Show the current and the new text first. Use `shownTitle` and `shownDescription` as "now", because they are what Google gets today. Save only after a yes.
+  - The custom title can contain variables such as `%%sitename%%`. Keep them if the site's other titles use them, and explain them in plain words ("your site's name is added automatically").
+  - If the tools can't set them, give the user the exact text to paste in WordPress, and say where: in the SEO box under the page editor, if the site has an SEO plugin. If it has none, say the site administrator may need to add one.
 
 After saving, read the page again to check, and confirm with a link. Mention that Google usually takes from a few days to a few weeks to show changes.
 

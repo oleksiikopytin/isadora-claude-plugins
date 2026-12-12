@@ -66,15 +66,15 @@ For each figure or rule:
    - quotes and dated news posts, e.g. *"APS announced in 2023…"*.
 
    If in doubt, list it under "worth a look", not as a change.
-4. Note where each claim sits:
-   - **in the main text, title or summary**: it can be fixed directly;
-   - **inside a page section** (a custom field): it may not be possible to change it with a suggestion. Plan to give the exact text to paste instead (see Step 5).
+4. Look in the page sections too. Product, Industry and Glossary pages keep most of their text in sections, listed in `sectionTexts` with a place such as "Hero › Description". A figure there can be fixed like any other text.
+5. Also check the search engine description (`seo` → `shownDescription`). If it repeats the old figure, include it as a change. It's applied with `changes.seo`, not as a suggestion (Step 5).
 
 ## Step 3 · Save the findings
 
 For each page with changes, call `site_content_save_report` with `kind: "facts"`. Each item needs:
 
-- `original_text`: copied exactly from the page;
+- `original_text`: copied exactly from the page (from `content` or `sectionTexts`);
+- `field`: `"any"` when the text is in a page section;
 - `suggested_text`: the same sentence with the corrected figure. Keep the page's wording and style, and change only what is wrong;
 - `source`: the official page;
 - `severity: "high"` for money, tax, legal and deadline figures.
@@ -83,7 +83,7 @@ If the tool warns that a quote isn't on the page, fix the item and save again. N
 
 ## Step 4 · Show the results
 
-Start with one line, e.g. *"The old wage base still appears on 5 pages: 4 can be fixed here, 1 needs a manual edit."*
+Start with one line, e.g. *"The old wage base still appears on 5 pages: 3 posts, 1 Glossary entry and 1 Product page section."*
 
 Then a numbered list, one block per change:
 
@@ -102,7 +102,12 @@ Then, in a line each:
 
 Offer these choices, and **recommend the first** for anything about tax, legal or money:
 
-1. **Draft copies for review** (recommended). For each page, call `site_create_draft` with `source_id` and the item IDs. The live pages stay as they are. Give each preview and edit link, so the compliance reviewer can compare the copy, approve it and publish it in WordPress.
+1. **Send for review** (recommended). For each page, call `site_create_draft` with:
+   - `source_id` and the item IDs;
+   - `status: "pending"`;
+   - a `review_note`: one or two sentences on what changed and why, with the official source and its date, e.g. *"Updated the Social Security wage base to the 2027 figure. Source: ssa.gov, Oct 2026."*
+
+   The live pages stay as they are. The copies wait under **Posts → Pending** in WordPress, each with the note and the before/after with sources shown at the top of its editor. The reviewer approves a copy by publishing its changes in WordPress. Give each preview and edit link. If the tool has no `status` option (older website plugin), make plain draft copies and send the links instead.
 2. **Fix the live pages now.** Only when the user says they're allowed to approve these changes.
    1. Call `site_update_post` with the item IDs for every page first. The first call only returns a preview.
    2. Show all the Now/New pairs together and ask once: *"These pages are live, so the changes will show right away. Shall I save all of them?"*
@@ -112,7 +117,9 @@ Offer these choices, and **recommend the first** for anything about tax, legal o
 
 The user can mix choices ("fix 1 and 2 live, drafts for the rest"). Repeat back what you'll do before doing it.
 
-**When a claim is inside a page section** and the tool says it can't be applied:
+**The search engine description**, if it needs the new figure: include it in the same live fix with `changes.seo.description`, or list it in the review note of the draft copy. A draft copy doesn't carry SEO fields, so the reviewer sets them on publishing, or you change them on the live page once the copy is approved.
+
+**When a change can't be applied** (the tool says the text isn't there exactly once, or the website plugin is older and has no `sectionTexts`):
 - give the exact old and new text;
 - name the section it's in;
 - give the page's edit link, so someone can paste the change in WordPress;
@@ -120,14 +127,16 @@ The user can mix choices ("fix 1 and 2 live, drafts for the rest"). Repeat back 
 
 ## Step 6 · A summary for sign-off
 
-When done, give a short change log the user can paste into an email to their compliance reviewer:
+When done, give a short change log the user can paste into an email to their compliance reviewer. If the tools have `site_change_log`, build it from that, for today and these pages (see **change-report**). It records who confirmed each change, the before and after, the sources, and the links to drafts and earlier versions. Otherwise, build it from this session:
 
 > **Website update: 2027 payroll figures** · [today's date]
 > | Page | Change | Source | Status |
 > |---|---|---|---|
 > | 9 Payroll Questions… | Wage base $132,900 → $[new] | ssa.gov (link) | Live, earlier version saved |
 > | FICA Taxes (Glossary) | Wage base $176,100 → $[new] | ssa.gov (link) | Draft for review (link) |
-> | Payroll Tax Rates and Changes | Same | ssa.gov (link) | Needs manual edit |
+> | Payroll (Product) | Hero › Description: wage base $176,100 → $[new] | ssa.gov (link) | Waiting for review (link) |
+
+Say the user can ask for this list again any time, e.g. *"show me everything we changed this month"*.
 
 ## Step 7 · Tell customers (optional)
 
@@ -162,6 +171,6 @@ If a tool for scheduled tasks or reminders is available, offer a reminder for wh
 | No official source found | Say so, list what you searched, and don't suggest a change. |
 | The page changed in the meantime (`conflict`) | Say someone edited the page a moment ago. Read it again and show a fresh before and after. |
 | Only editors can change live pages (`forbidden_live`) | Offer draft copies for review instead. |
-| A suggestion can't be applied (`item_not_applicable`) | The text is likely inside a page section. Give the exact text to paste and the edit link, as in Step 5. |
+| A suggestion can't be applied (`item_not_applicable`) | Read the page again: the text may have changed, or it appears more than once. Fix the quote, or give the exact text to paste and the edit link, as in Step 5. |
 | Not allowed (403) | The user's account may not have permission. Ask them to check with the site administrator. |
 | Key rejected (401) | The key may have expired. Use the **connect-website** skill to create a new one. |

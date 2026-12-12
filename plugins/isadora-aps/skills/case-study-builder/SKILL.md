@@ -87,7 +87,8 @@ Mark every gap clearly, e.g. `[result from you]`. Then ask: *"Shall I save this 
    - the extra fields;
    - the industry and product topics;
    - the logo's ID (from `site_find_media`), as `featured_image` or in the logo field, the way existing Case Studies do it.
-2. It is always saved as a draft. Share the preview link, and say it isn't visible to visitors yet.
+2. It is never published. Share the preview link, and say it isn't visible to visitors yet.
+   - If marketing or compliance approves customer stories before they go out, send it for review: add `status: "pending"` and a `review_note`, e.g. *"New Case Study from sales call notes. Results and quote provided by [name]; customer approval to be named: yes/not yet."* It then waits under **Pending** in WordPress, with the note at the top of its editor.
 3. If any section couldn't be saved, say which one, and that it can be filled in WordPress (edit link).
 4. Publishing happens in WordPress: whoever approves it opens the edit link and clicks **Publish**. If the customer hasn't approved being named yet, remind them here.
 
@@ -96,7 +97,10 @@ Mark every gap clearly, e.g. `[result from you]`. Then ask: *"Shall I save this 
 Offer one or two of these, and follow the matching skill:
 
 - **Social media posts** (**social-post**), LinkedIn first. These are for after the Case Study is published.
-- **A link from the matching industry page**, e.g. "Faith-Based Organizations". Industry pages are built from sections the tools may not be able to change. If so, give the exact text and link to add, and say where.
+- **A mention on the matching industry page**, e.g. "Faith-Based Organizations", once the Case Study is published.
+  - If Industry pages can be read (ticked for checks), read the page and look at its `sectionTexts` for a place that lists customer stories or results.
+  - If a section's text fits a short added sentence with a link, show the exact before and after, and change it with `site_update_post` (`field: "any"`) after the user's yes.
+  - Changing a section's layout (adding a new card or block) isn't possible with the tools. In that case, give the exact text and link to add, and say which section.
 - **A short news post** (**write-post**), if it's a notable customer.
 
 ## Never

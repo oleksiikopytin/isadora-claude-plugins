@@ -48,7 +48,8 @@ Make any changes the user asks for and show the updated parts.
 
 ## Step 4 · Save as a draft
 
-- Save the post as a **draft**. Never publish in this step.
+- Save the post as a **draft** with `site_create_draft`. Never publish in this step.
+- If someone else approves posts before they go out, and the tool offers a `status` option, offer to send it for review: `status: "pending"` and a short `review_note`. It then waits under **Pending** in WordPress, with the note at the top of its editor.
 - Set the title, text, summary, category and tags.
 - For the main photo, follow the **add-photos** skill. The tools can use a photo that is already on the site as the post's main photo. They can't upload a photo sent in the chat: ask the user to upload it in WordPress (**Media → Add New**) first and tell you its name, or add it themselves after saving.
 - After saving, check the result: read the post back if the tools can read this kind of content. Otherwise check what the save returned.
