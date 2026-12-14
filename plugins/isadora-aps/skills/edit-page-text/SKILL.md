@@ -44,6 +44,8 @@ Show the change clearly and ask for a yes before saving:
 
 For several places, show one short before/after per page and ask once for all of them, or let the user pick which ones.
 
+Also show it as a `change` report with **visual-reporting** (state "proposed"). If the change is on a live page, offer once: *"Want before-and-after screenshots of the page?"* If yes, take the "before" screenshot now, before saving, as **visual-reporting** says.
+
 ## Step 4 · Save
 
 - Save with `site_update_post`, using `changes` → `replacements`. Use exact text found once, with `field: "any"` when the text is in a page section.
@@ -57,7 +59,7 @@ For several places, show one short before/after per page and ask once for all of
 
 ## Step 5 · Confirm
 
-Reply with a short note: what changed, on which page, and a link to view it. If the tools can read earlier versions of pages, mention that the change can be undone (with the **undo-change** skill).
+Reply with a short note: what changed, on which page, and a link to view it. If you took a "before" screenshot, take the "after" one now and show the pair in a `change` report (state "applied"). If the tools can read earlier versions of pages, mention that the change can be undone (with the **undo-change** skill).
 
 ## Never
 

@@ -35,6 +35,8 @@ Long new text (a new paragraph or section): show it in full so the user can read
 
 Mention one or two things that are already good, so the user knows what to keep.
 
+Also show the suggestions as a `suggestions` report with **visual-reporting**, numbered as in the chat.
+
 Then follow **Let the user decide** in `SKILL.md`. For bigger rewrites, recommend a draft copy first.
 
 ## Rules

@@ -33,6 +33,10 @@ Then a short list per page with problems only:
 > 1. "Read the official guide" · **doesn't open** · suggest: link to the new guide page (found on the official site)
 > 2. "our partner" · **has moved** · suggest: point it to the new address
 
+Then show it as a `link-check` report with **visual-reporting**: the totals, a chart of links by status, the pages with problems and the numbered list of what to fix, with buttons for the next steps. Without a card, the list above is the report.
+
+For the whole site ("how are our links overall?"), use `site_link_summary`, which adds up every saved check, instead of checking every page again. Say how many pages were checked out of how many there are, and offer to check the rest 10 at a time.
+
 If everything works, say so in one cheerful line and suggest another check.
 
 ## 5. Fix broken links

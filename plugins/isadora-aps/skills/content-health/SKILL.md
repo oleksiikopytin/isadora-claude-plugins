@@ -65,6 +65,10 @@ When the request is broad ("check our website", "is our content OK?"), offer the
 | `medium` | When you can |
 | `low` | Nice to have |
 
+## Show results visually
+
+After each check, also show the result with the **visual-reporting** skill: a card with charts and before/after in Claude on the web and the desktop app, the same report in markdown elsewhere. The reference file for each check names the report. Keep the one-line summary and the numbered list in the chat, numbered the same way as the card, so the user can answer "fix 1 and 3". When the user picks a fix for a live page, offer once to add before-and-after screenshots (take the "before" one before saving).
+
 ## Let the user decide
 
 After any check, show the suggestions and ask what to do with each. Offer these choices in plain words:

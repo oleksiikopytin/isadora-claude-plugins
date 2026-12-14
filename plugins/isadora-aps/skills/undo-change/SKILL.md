@@ -61,6 +61,8 @@ Before restoring, show the difference between the current page and the old text 
 
 If the page is published, say that the change will be live on the site once restored.
 
+Also show it as a `change` report with **visual-reporting** (state "proposed", "Now" and "After undo"). Before-and-after screenshots work here too: take the "before" one before restoring.
+
 ## Step 4 · Restore
 
 - Restore only after the user's yes.

@@ -69,6 +69,7 @@ Show where it will go and ask: "Shall I add this to the top of your home page?" 
 ## Step 5 · Confirm and plan removal
 
 - Reply with a short note and a link to the page.
+- Offer once to show how the notice looks, on desktop and mobile, with **visual-reporting** screenshots (the notice is new, so an "after" screenshot is enough).
 - Remind the user of the end date and say they can ask you to remove it any time ("Remove the holiday notice").
 - If a tool for scheduled tasks or reminders is available, offer to set a reminder for the day after the end date. Don't promise automatic removal unless a tool can really do it.
 
