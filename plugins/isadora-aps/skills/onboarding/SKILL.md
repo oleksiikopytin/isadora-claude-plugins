@@ -82,6 +82,10 @@ Show a short menu. Include only groups and items that really work right now: che
 - Weekly overview: *"What happened on the site this week?"*
 - Report of changes made with Claude, for a review: *"List everything we changed this month, with sources"* (only if the website tools have `site_change_log`)
 
+**📊 See it visually** (**visual-reporting**; only if the website tools have `show_report`)
+- Charts of a check: *"Show our link check as a chart"*
+- Before-and-after screenshots of a change, desktop and mobile: *"Show me the Contacts page before and after"* (only with Claude in Chrome and `site_capture_prepare`)
+
 **🧩 Made for APS** (**regulation-watch**, **case-study-builder**)
 - Update payroll, tax and HR figures after a rule change: *"The new Social Security wage base is out, update our site"*
 - Year-end check of figures: *"Is our year-end content ready for January?"*
@@ -115,7 +119,7 @@ If the user is in Claude on the web or the desktop app, you may add one short li
 | "How do I … in WordPress?" | Search the help articles (`site_help_article`), read the best one and walk the user through its steps. If there is none, say so, answer from what you know about the site, and suggest adding an article (link `helpNewUrl`). |
 | "What are our writing rules?" | Summarise `guidelines` in five short points. |
 | A number from your suggestions | Do that suggestion. |
-| Anything else | Use the matching skill: **content-health**, **edit-page-text**, **write-post**, **undo-change**, **site-notice**, **add-photos**, **seo-check**, **social-post**, **weekly-summary**, **change-report**, **regulation-watch** or **case-study-builder**. |
+| Anything else | Use the matching skill: **content-health**, **edit-page-text**, **write-post**, **undo-change**, **site-notice**, **add-photos**, **seo-check**, **social-post**, **weekly-summary**, **change-report**, **visual-reporting**, **regulation-watch** or **case-study-builder**. |
 
 ## Never
 

@@ -28,6 +28,8 @@ Claude will guide you step by step: your site address, your personal key, and ad
 | Social media posts | "Make a LinkedIn post from our latest article" |
 | Weekly overview | "What happened on the site this week?" |
 | Report of changes for a review | "List everything we changed this month, with sources" |
+| See results as charts | "Show our link check as a chart" |
+| Before-and-after screenshots | "Show me the Contacts page before and after, on desktop and mobile" |
 | Find broken links | "Check the website links on our partner listings" |
 | Find content that needs attention | "Which pages haven't been updated in a long time?" |
 | Check facts are still correct | "Is any information on our website outdated?" |
@@ -44,6 +46,8 @@ An administrator should, in WordPress under **Settings → Website Assistant →
 - add the official sources: `irs.gov`, `ssa.gov`, `dol.gov`, `healthcare.gov`, `cms.gov`.
 
 The content checks (links, facts, content that needs attention, improving text) and the payroll figures check only work on the content types ticked there.
+
+Charts and before-and-after screenshots need the newer website plugin (the `show_report` and `site_capture_prepare` tools). Screenshots are taken in your own browser with Claude in Chrome and kept on your website for 30 days; no outside service is used.
 
 The skills work best with the newer website plugin on the server, which has text inside page sections, send-for-review, the change log and earlier versions. With an older one they still work, but text inside page sections has to be changed by hand in WordPress.
 
@@ -70,6 +74,7 @@ The skills work best with the newer website plugin on the server, which has text
 | seo-check | Checks a page for search engines and suggests fixes |
 | social-post | Turns website content into social media posts |
 | weekly-summary | Gives a short overview of the site |
+| visual-reporting | Shows results as a card with charts, before/after text and before-and-after screenshots of pages, on desktop and mobile, used by the other skills |
 | change-report | Lists the changes made with Claude, with before/after, sources and who confirmed them, for a review or sign-off |
 | content-health | Finds broken links, outdated facts and content that needs attention, and suggests improvements |
 | regulation-watch | Finds old payroll, tax and HR figures across the site, checks them against official sources, and fixes them live or sends draft copies for compliance review, including text inside page sections, and gives a change log for sign-off |

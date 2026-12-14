@@ -24,6 +24,8 @@ Then, only the sections that have something:
 
 Say how long ago in words ("2 years ago", "8 months ago"), not dates.
 
+Also show it as a `content-overview` report with **visual-reporting**: how much of each kind of content is up to date, not updated for a long time, or left out, and the waiting suggestions by priority.
+
 Add one sentence, so the list isn't read as a list of mistakes: *"Being old doesn't mean being wrong. These are just the best places to look first."*
 
 ## 3. Suggest what to do next

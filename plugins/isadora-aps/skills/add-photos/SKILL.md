@@ -69,7 +69,7 @@ If the page is published, say the photo will be live once saved.
 - Change only what was agreed. Keep the rest of the page exactly as it was.
 - When replacing a photo, don't delete the old photo from the site: just swap it on the page.
 - After saving, read the page again to check the photo is there with its description.
-- Reply with a short note and a link to the page.
+- Reply with a short note and a link to the page. If the user wants to see it, show an "after" screenshot on desktop and mobile with **visual-reporting** (mark the text next to the photo, since a photo itself has no text to highlight).
 
 ## Fixing missing descriptions
 

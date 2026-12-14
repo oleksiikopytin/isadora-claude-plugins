@@ -29,6 +29,10 @@ Without it, a skill tries to work without the connector and fails in confusing w
 - Show changes and get the user's yes before saving. Never delete. Never ask for passwords or keys in the chat.
 - Add the new skill to the menu in **onboarding** (Step 3 and the follow-up table) and to both tables in `README.md`. A skill made only for APS goes in the **Made for APS** group of the menu.
 
+## Show results through visual-reporting
+
+A skill that produces numbers, a list of problems or a before/after hands it to **visual-reporting** (one short paragraph naming the report kind, e.g. `link-check` or `change`) instead of drawing charts itself. Keep the one-line answer and the numbered list in the chat: some places can't show the card.
+
 ## Releasing
 
 Raise `version` in `plugins/isadora-aps/.claude-plugin/plugin.json` with every change.
