@@ -82,10 +82,10 @@ Show a short menu. Include only groups and items that really work right now: che
 - Weekly overview: *"What happened on the site this week?"*
 - Report of changes made with Claude, for a review: *"List everything we changed this month, with sources"* (only if the website tools have `site_change_log`)
 
-**🧩 Made for your site** (only skills from a client plugin made for this site, if one is installed)
-- One item per such skill, in plain words, with an example sentence taken from that skill's own description.
-
-Leave this group out if no such skill is installed.
+**🧩 Made for APS** (**regulation-watch**, **case-study-builder**)
+- Update payroll, tax and HR figures after a rule change: *"The new Social Security wage base is out, update our site"*
+- Year-end check of figures: *"Is our year-end content ready for January?"*
+- Turn a customer win into a Case Study: *"Make a case study from these call notes"*
 
 If content checks are turned off (`freshness.enabled` is false), leave out that group. If the user asks about it, say an administrator can turn it on in **Settings → Website Assistant** (link: `freshness.settingsUrl`).
 
@@ -115,7 +115,7 @@ If the user is in Claude on the web or the desktop app, you may add one short li
 | "How do I … in WordPress?" | Search the help articles (`site_help_article`), read the best one and walk the user through its steps. If there is none, say so, answer from what you know about the site, and suggest adding an article (link `helpNewUrl`). |
 | "What are our writing rules?" | Summarise `guidelines` in five short points. |
 | A number from your suggestions | Do that suggestion. |
-| Anything else | Use the matching skill: **content-health**, **edit-page-text**, **write-post**, **undo-change**, **site-notice**, **add-photos**, **seo-check**, **social-post**, **weekly-summary**, **change-report**, or a skill from a client plugin made for this site, if one is installed. |
+| Anything else | Use the matching skill: **content-health**, **edit-page-text**, **write-post**, **undo-change**, **site-notice**, **add-photos**, **seo-check**, **social-post**, **weekly-summary**, **change-report**, **regulation-watch** or **case-study-builder**. |
 
 ## Never
 

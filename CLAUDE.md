@@ -1,12 +1,10 @@
 # Isadora plugins: rules for writing skills
 
-Skills live at `plugins/isadora-website/skills/<skill-name>/SKILL.md`.
-
-Skills for one client only live in that client's own plugin, e.g. `plugins/isadora-aps/skills/<skill-name>/SKILL.md`. A client plugin is installed next to **isadora-website** and uses its connector and skills. Client skills may name the client's own content and sources. **isadora-website** must stay general: don't put one client's names, figures or sources in it.
+Skills live at `plugins/isadora-aps/skills/<skill-name>/SKILL.md`. This repository holds one plugin, **isadora-aps**, made for the APS Payroll website (pilot). Skills may name APS's own content and official sources.
 
 ## Promise only what the tools can do
 
-Before a skill tells Claude to do something on the site, check that a website tool can do it (see the tools in the website plugin's README). If the tools can't, say what the user can do in WordPress instead. For example, the tools never publish, upload photos or restore earlier versions directly.
+Before a skill tells Claude to do something on the site, check that a website tool can do it (see the tools in the website plugin's README on the server). If the tools can't, say what the user can do in WordPress instead. For example, the tools never publish or upload photos.
 
 ## Every skill that uses the website tools starts with this guard
 
@@ -29,8 +27,8 @@ Without it, a skill tries to work without the connector and fails in confusing w
 
 - Add a `| Key rejected (401) | The key may have expired. Use the **connect-website** skill to create a new one. |` row to `## If something goes wrong`.
 - Show changes and get the user's yes before saving. Never delete. Never ask for passwords or keys in the chat.
-- Add the new skill to the menu in **onboarding** (Step 3 and the follow-up table) and to both tables in `README.md`. A client skill goes in the **Made for your site** group of the menu and in that client's section of `README.md` and its own plugin README.
+- Add the new skill to the menu in **onboarding** (Step 3 and the follow-up table) and to both tables in `README.md`. A skill made only for APS goes in the **Made for APS** group of the menu.
 
 ## Releasing
 
-Raise `version` in the changed plugin's `.claude-plugin/plugin.json` with every change to that plugin.
+Raise `version` in `plugins/isadora-aps/.claude-plugin/plugin.json` with every change.

@@ -1,13 +1,13 @@
-# Isadora plugins for Claude
+# Isadora plugin for the APS Payroll website
 
-Work with your WordPress website by chatting with Claude, in plain words.
+Work with the APS Payroll WordPress website by chatting with Claude, in plain words (pilot).
 
 ## Install
 
 1. In Claude, open **Customize → Plugins**.
 2. Click **Add → Add marketplace → Add from a repository**.
 3. Enter this repository's address.
-4. Install **isadora-website**.
+4. Install **isadora-aps**.
 5. Ask Claude: "Help me connect my website".
 
 Claude will guide you step by step: your site address, your personal key, and adding the connector. You only do this once. Once connected, Claude gives you a short tour of your site and what you can ask.
@@ -19,72 +19,68 @@ Claude will guide you step by step: your site address, your personal key, and ad
 | See what's possible | "What can you do with my website?" |
 | Interactive welcome card with buttons | "Show me the interactive overview" |
 | Change text on a page | "Change our phone number on the Contacts page" |
-| Update details everywhere | "We moved to 12 Shevchenko Street, update the address everywhere" |
+| Update details everywhere | "We moved to a new office, update the address everywhere" |
 | Write a post or news item | "Write a short post: we're closed from December 31 to January 2" |
 | Undo a change | "Put back what was on the Contacts page yesterday" |
 | Add a temporary notice | "Add a holiday notice to the home page" |
 | Add photos | "Add this photo to the top of the About us page" |
-| Check a page for Google | "Check the SEO of our Services page" |
-| Social media posts | "Make a Facebook and Instagram post from our latest article" |
+| Check a page for Google | "Check the SEO of our Payroll page" |
+| Social media posts | "Make a LinkedIn post from our latest article" |
 | Weekly overview | "What happened on the site this week?" |
 | Report of changes for a review | "List everything we changed this month, with sources" |
-| Find broken links | "Can you check if there are any broken links?" |
+| Find broken links | "Check the website links on our partner listings" |
 | Find content that needs attention | "Which pages haven't been updated in a long time?" |
 | Check facts are still correct | "Is any information on our website outdated?" |
 | Improve existing content | "Help me improve the content on our website" |
+| Update figures after a rule change | "The 2027 Social Security wage base is out, update our site" |
+| Year-end check of payroll and tax figures | "Is our year-end content ready for January?" |
+| Turn a customer win into a Case Study | "Make a case study from these call notes" |
 
-The content checks (links, facts, content that needs attention, improving text) work once an administrator turns them on in WordPress under **Settings → Website Assistant → Content freshness**.
+## Before using
+
+An administrator should, in WordPress under **Settings → Website Assistant → Content freshness**:
+
+- tick **Posts**, **Glossary**, **Case Studies**, **Testimonials**, **Partners**, **Products** and **Industries**;
+- add the official sources: `irs.gov`, `ssa.gov`, `dol.gov`, `healthcare.gov`, `cms.gov`.
+
+The content checks (links, facts, content that needs attention, improving text) and the payroll figures check only work on the content types ticked there.
+
+The skills work best with the newer website plugin on the server, which has text inside page sections, send-for-review, the change log and earlier versions. With an older one they still work, but text inside page sections has to be changed by hand in WordPress.
 
 ## Safe by default
 
 - Claude shows every change before saving and waits for your yes.
-- New posts are saved as drafts. Claude never publishes: you publish in WordPress when you're happy with it.
+- New posts and Case Studies are saved as drafts. Claude never publishes: you publish in WordPress when you're happy with it.
 - Fixes from a content check go on the live page only after your yes, or into a draft copy, which can be sent to a reviewer first. Every change can be undone, and every change made with Claude is listed in the change report.
+- Every payroll, tax or HR figure is checked against an official source before it's changed.
 - Claude never deletes pages, posts or photos.
 - Claude never asks for passwords or keys in the chat.
 
-## Skills in this plugin
+## Skills
 
 | Skill | What it does |
 |---|---|
 | connect-website | Connects Claude to your website |
 | onboarding | Shows what you can ask, with examples, or an interactive welcome card |
-| edit-page-text | Changes text on pages and posts |
-| write-post | Writes posts and saves them as drafts |
+| edit-page-text | Changes text on pages and posts, including text inside page sections |
+| write-post | Writes posts and saves them as drafts, or sends them for review |
 | undo-change | Puts back earlier text or a whole earlier version, with a preview first |
 | site-notice | Adds or removes temporary notices |
 | add-photos | Places photos from your site on pages and posts, and writes their descriptions |
 | seo-check | Checks a page for search engines and suggests fixes |
 | social-post | Turns website content into social media posts |
 | weekly-summary | Gives a short overview of the site |
-| change-report | Lists the changes made with Claude, with before/after, sources and who confirmed them, for a review or sign-off (needs a website plugin with the change log) |
+| change-report | Lists the changes made with Claude, with before/after, sources and who confirmed them, for a review or sign-off |
 | content-health | Finds broken links, outdated facts and content that needs attention, and suggests improvements |
+| regulation-watch | Finds old payroll, tax and HR figures across the site, checks them against official sources, and fixes them live or sends draft copies for compliance review, including text inside page sections, and gives a change log for sign-off |
+| case-study-builder | Writes a Case Study in the site's own layout from notes, reusing real testimonials and logos, and saves it as a draft or sends it for review |
 
 Some skills keep detailed steps in a `references/` folder next to their `SKILL.md` (for example, one file per check in **content-health**).
 
-## Client plugins
-
-Skills made for one client's site live in their own plugin, so **isadora-website** stays the same for everyone. Install a client plugin together with **isadora-website**.
-
-### isadora-aps (pilot)
-
-| Task | Try saying |
-|---|---|
-| Update figures after a rule change | "The 2027 Social Security wage base is out, update our site" |
-| Year-end check of payroll and tax figures | "Is our year-end content ready for January?" |
-| Turn a customer win into a Case Study | "Make a case study from these call notes" |
-
-| Skill | What it does |
-|---|---|
-| regulation-watch | Finds old payroll, tax and HR figures across the site, checks them against official sources, and fixes them live or sends draft copies for compliance review, including text inside page sections, and gives a change log for sign-off |
-| case-study-builder | Writes a Case Study in the site's own layout from notes and saves it as a draft |
-
-See `plugins/isadora-aps/README.md` for setup.
-
 ## For maintainers
 
-- Each skill is a folder at `plugins/<plugin>/skills/<skill-name>/SKILL.md`: general skills in `isadora-website`, client-only skills in that client's plugin (e.g. `isadora-aps`).
-- Raise `version` in that plugin's `.claude-plugin/plugin.json` with every change, so users get the update.
+- Each skill is a folder at `plugins/isadora-aps/skills/<skill-name>/SKILL.md`.
+- Raise `version` in `plugins/isadora-aps/.claude-plugin/plugin.json` with every change, so users get the update.
 - Skills that need the website must start with the **Before you start** guard from `CLAUDE.md`, which sends the user to **connect-website** if the connector isn't available.
 - Add every new skill to the menu in **onboarding** and to both tables in this README.
 - Never put keys or other secrets in this repository.
