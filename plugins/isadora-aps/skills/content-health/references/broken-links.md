@@ -21,19 +21,46 @@ Call `site_check_links`. It saves what it finds for each page, with an ID per pr
 | `insecure` | **Old, less secure address** (starts with http) | Use the secure address (https) |
 | `unverified` | **Couldn't check automatically**: the other site blocks checks | Ask the user to open it and tell you if it works |
 
-A redirect to **another website** needs a look: say so, because it may no longer be the right source.
+A redirect to **another website** needs a look: say so, because it may no longer be the right source, or the company may have been bought or renamed (see step 4).
 
 ## 4. Show the result
 
+### Sort the moved links
+
+Compare each moved link's old address with where it leads now (`final`):
+
+- **Same website** (only the path changed, or `www.`, `http` → `https`): **has moved**. Harmless, a small fix.
+- **Another website**: **goes to another website**. When the name is clearly different (a partner's site now opens BDO or Shift4), say it **now goes to a different company**. Say what the link shows, not why: it may be an acquisition or a rebrand, the user decides.
+
+### The card comes first
+
+If you have `show_report`, call it **before** writing your answer in the chat, every time, also when the user asked a question ("which ones are broken?") and didn't ask for a chart. The card is part of the answer. Don't wait to be asked.
+
+The `link-check` report (details in **visual-reporting** → `references/report-spec.md`):
+
+- `summary`: your one-line answer.
+- `scope`: what was checked, e.g. `{"content": "226 Partner pages", "checkedAt": "…"}`.
+- `kpis`: Links checked · Don't open (`bad`) · Go to another company (`warn`) · Check by hand.
+- `donut` "Links by status": Work fine (`muted`), Don't open (`bad`), Go to another website (`warn`), Small fixes: moved on the same site or http (`light`), Check by hand (`accent`). Leave out rows that are 0.
+- `table` "Now going to a different company": Page · Link went to · Now leads to · Note (e.g. "already has its own listing").
+- `table` "Don't open": Page · Link · Problem, one row per link (group links of one kind, e.g. "20 links to an address that doesn't exist, on 9 pages").
+- `stacked` "Pages with the most problems": at most 15 pages, segments Don't open / Another website / Small fixes.
+- `note` for what wasn't checked (sites that blocked the check) or what you aren't sure about.
+- `actions`: the next steps as the user would say them, e.g. *"Prepare review copies with the corrected links"*, *"List the 22 links to check by hand"*.
+
+After several batches, add up the counts of every batch. If `site_link_summary` is available, call it with `post_type` for the totals instead.
+
+### Then the chat
+
 Start with one summary line, e.g. *"I checked 86 links on 10 Insights: 2 don't open, 4 have moved, all the others work fine."*
 
-Then a short list per page with problems only:
+Then a short list per page with problems only, numbered like the card:
 
 > **Insight: "Tax changes for small businesses"**
 > 1. "Read the official guide" · **doesn't open** · suggest: link to the new guide page (found on the official site)
 > 2. "our partner" · **has moved** · suggest: point it to the new address
 
-Then show it as a `link-check` report with **visual-reporting**: the totals, a chart of links by status, the pages with problems and the numbered list of what to fix, with buttons for the next steps. Without a card, the list above is the report.
+When the card was shown, keep this list short (the most important problems), since the card has the details. Without a card, the list is the whole report.
 
 For the whole site ("how are our links overall?"), use `site_link_summary`, which adds up every saved check, instead of checking every page again. Say how many pages were checked out of how many there are, and offer to check the rest 10 at a time.
 

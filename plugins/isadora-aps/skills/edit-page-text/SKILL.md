@@ -44,7 +44,7 @@ Show the change clearly and ask for a yes before saving:
 
 For several places, show one short before/after per page and ask once for all of them, or let the user pick which ones.
 
-Also show it as a `change` report with **visual-reporting** (state "proposed"). If the change is on a live page, offer once: *"Want before-and-after screenshots of the page?"* If yes, take the "before" screenshot now, before saving, as **visual-reporting** says.
+Without waiting to be asked, if you have `show_report`, call it before your chat answer to show it as a `change` report with state "proposed" (**visual-reporting** has the details). If the change is on a live page, offer once: *"Want before-and-after screenshots of the page?"* If yes, take the "before" screenshot now, before saving, as **visual-reporting** says.
 
 ## Step 4 · Save
 

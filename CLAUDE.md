@@ -31,7 +31,7 @@ Without it, a skill tries to work without the connector and fails in confusing w
 
 ## Show results through visual-reporting
 
-A skill that produces numbers, a list of problems or a before/after hands it to **visual-reporting** (one short paragraph naming the report kind, e.g. `link-check` or `change`) instead of drawing charts itself. Keep the one-line answer and the numbered list in the chat: some places can't show the card.
+A skill that produces numbers, a list of problems or a before/after calls `show_report` itself, as part of its answer and without waiting to be asked: one short paragraph in the step that shows the result, saying "if you have `show_report`, call it before your chat answer" and what goes in the card (the report kind from **visual-reporting**, e.g. `link-check` or `change`). Pointing to another skill alone isn't enough: Claude skips it in long runs and when the user asks a question. Keep the one-line answer and the numbered list in the chat: some places can't show the card.
 
 ## Releasing
 

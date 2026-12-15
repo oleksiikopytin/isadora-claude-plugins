@@ -33,7 +33,7 @@ Then, in one or two lines:
 - what you confirmed is still correct ("The 3 deadlines on the page are still right.");
 - what you couldn't confirm, so the user can check it ("I couldn't find a current source for the 15% figure. Do you know if it's still right?").
 
-Also show the changes as a `suggestions` report with **visual-reporting**: a before/after card per change, with its source, numbered as in the chat.
+Without waiting to be asked, if you have `show_report`, call it before your chat answer to show the changes as a `suggestions` report (**visual-reporting** has the details): a before/after card per change, with its source, numbered as in the chat.
 
 Then follow **Let the user decide** in `SKILL.md`.
 

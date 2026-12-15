@@ -16,7 +16,7 @@ A report is data only. The card picks colours, sizes and layout. Send:
 - `title`: what the report is about, in a few words.
 - `summary`: the one-line answer, the same one you write in the chat.
 - `scope`: what was looked at, when, and where the numbers come from. Readers check a chart against it.
-- Up to 20 blocks, each with an optional `title`. Up to 6 buttons.
+- Up to 20 blocks, each with an optional `title`. Up to 60 rows per block: group the rest ("12 more pages with one small fix"). Up to 6 buttons.
 - Plain text only. Any HTML is removed. A link change reads best as words: `"the official guide → irs.gov/pub15"`.
 
 ## Blocks
@@ -41,15 +41,17 @@ Tones: `bad` red, `warn` amber, `ok` green, `muted` grey, `light` light grey, `a
 
 ### `link-check`, from `site_check_links`
 
-Add up `counts` over all `posts` of the result. `ok`, `redirect`, `insecure`, `broken`, `unverified`: leave out `skipped`, and any status that is 0.
+Add up `counts` over all `posts` of the result (over every batch, when there were several). Leave out `skipped`, and any row that is 0. Split the moved links (`redirect`) by comparing each old address with its `final` one: same website, or another website.
 
-| Status | Label | Tone |
+| Links | Label | Tone |
 |---|---|---|
 | `ok` | Work fine | `muted` |
-| `redirect` | Have moved | `warn` |
-| `insecure` | Old address (http) | `warn` |
 | `broken` | Don't open | `bad` |
-| `unverified` | Check by hand | `light` |
+| `redirect` to another website | Go to another website | `warn` |
+| `redirect` on the same website, and `insecure` | Small fixes | `light` |
+| `unverified` | Check by hand | `accent` |
+
+When another website is clearly another company (a partner's site now opens BDO), list it in a table "Now going to a different company": Page · Link went to · Now leads to · Note. Say what the link shows, not why.
 
 ```json
 {
@@ -60,16 +62,21 @@ Add up `counts` over all `posts` of the result. `ok`, `redirect`, `insecure`, `b
   "blocks": [
     { "type": "kpis", "items": [
       { "label": "Links checked", "value": 86 },
-      { "label": "Need a fix", "value": 6, "tone": "bad" },
-      { "label": "Check by hand", "value": 2, "tone": "warn" } ] },
+      { "label": "Don't open", "value": 2, "tone": "bad" },
+      { "label": "Go to another company", "value": 1, "tone": "warn" },
+      { "label": "Check by hand", "value": 2 } ] },
     { "type": "donut", "title": "Links by status", "unit": "links", "rows": [
       { "label": "Work fine", "value": 78, "tone": "muted" },
-      { "label": "Have moved", "value": 4, "tone": "warn" },
       { "label": "Don't open", "value": 2, "tone": "bad" },
-      { "label": "Check by hand", "value": 2, "tone": "light" } ] },
+      { "label": "Go to another website", "value": 1, "tone": "warn" },
+      { "label": "Small fixes", "value": 3, "tone": "light" },
+      { "label": "Check by hand", "value": 2, "tone": "accent" } ] },
     { "type": "stacked", "title": "Pages with problems",
-      "segments": [ { "key": "broken", "label": "Don't open", "tone": "bad" }, { "key": "redirect", "label": "Have moved", "tone": "warn" }, { "key": "insecure", "label": "Old address", "tone": "light" } ],
-      "rows": [ { "label": "Tax changes for small businesses", "url": "https://…", "values": { "broken": 1, "redirect": 2 } } ] },
+      "segments": [ { "key": "broken", "label": "Don't open", "tone": "bad" }, { "key": "other", "label": "Another website", "tone": "warn" }, { "key": "small", "label": "Small fixes", "tone": "light" } ],
+      "rows": [ { "label": "Tax changes for small businesses", "url": "https://…", "values": { "broken": 1, "other": 1, "small": 1 } } ] },
+    { "type": "table", "title": "Now going to a different company",
+      "columns": [ "Page", "Link went to", "Now leads to", "Note" ],
+      "rows": [ [ "Partner: Revel", "revelsystems.com", "shift4.com", "Looks like an acquisition" ] ] },
     { "type": "table", "title": "What to fix",
       "columns": [ "#", "Page", "Link", "Problem", "Suggestion" ],
       "rows": [
@@ -83,7 +90,7 @@ Add up `counts` over all `posts` of the result. `ok`, `redirect`, `insecure`, `b
 }
 ```
 
-"Need a fix" counts broken, moved and http links. Rank the pages by broken links first, then moved. Only pages with problems go in `stacked`.
+Rank the pages by links that don't open first, then another website. Only pages with problems go in `stacked`, at most 15.
 
 **The whole site** (`site_link_summary`): KPI tiles from `total`, the donut from `total.counts`, `bars` from `byType` (pages checked of published, as `note`), `stacked` from `topPages`. If there are 3 or more `runs`, add `bars` titled "Links needing a fix, by check" with one row per run (date as label). If `total.partialPages` is above 0, add a note: *"N pages were checked before totals were kept: their working links aren't counted."*
 

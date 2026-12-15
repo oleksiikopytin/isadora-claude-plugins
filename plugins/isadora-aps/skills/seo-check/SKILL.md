@@ -48,7 +48,7 @@ Give a short report:
 
 Never invent facts for suggested text. Use only what is on the site or what the user told you.
 
-Also show it as a `seo-scorecard` report with **visual-reporting**: the eight checks as a checklist, and a preview of how the page may show in Google now and with your suggested title and short text.
+Without waiting to be asked, if you have `show_report`, call it before your chat answer to show it as a `seo-scorecard` report (**visual-reporting** has the details): the eight checks as a checklist, and a preview of how the page may show in Google now and with your suggested title and short text.
 
 ## Step 4 · Offer to fix
 

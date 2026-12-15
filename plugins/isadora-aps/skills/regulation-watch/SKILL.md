@@ -98,7 +98,7 @@ Then, in a line each:
 - what you couldn't confirm, and why;
 - kinds of content you couldn't search (from Before you start, step 3), e.g. *"I can't search Products and Industry pages. Ask your administrator to turn them on, or check these pages by hand: …"* List their titles if `site_overview` gives them.
 
-Also show the changes as a `suggestions` report with **visual-reporting**: a before/after card per change with its official source, numbered as in the chat.
+Without waiting to be asked, if you have `show_report`, call it before your chat answer to show the changes as a `suggestions` report (**visual-reporting** has the details): a before/after card per change with its official source, numbered as in the chat.
 
 ## Step 5 · Review and apply
 
@@ -138,7 +138,7 @@ When done, give a short change log the user can paste into an email to their com
 > | FICA Taxes (Glossary) | Wage base $176,100 → $[new] | ssa.gov (link) | Draft for review (link) |
 > | Payroll (Product) | Hero › Description: wage base $176,100 → $[new] | ssa.gov (link) | Waiting for review (link) |
 
-Also show it as a `change-log` report with **visual-reporting**, so the reviewer sees the status of every page at a glance.
+Without waiting to be asked, if you have `show_report`, call it before your chat answer to show it as a `change-log` report (**visual-reporting** has the details), so the reviewer sees the status of every page at a glance.
 
 Say the user can ask for this list again any time, e.g. *"show me everything we changed this month"*.
 

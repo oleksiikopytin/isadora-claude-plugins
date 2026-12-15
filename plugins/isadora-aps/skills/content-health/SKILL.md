@@ -67,7 +67,7 @@ When the request is broad ("check our website", "is our content OK?"), offer the
 
 ## Show results visually
 
-After each check, also show the result with the **visual-reporting** skill: a card with charts and before/after in Claude on the web and the desktop app, the same report in markdown elsewhere. The reference file for each check names the report. Keep the one-line summary and the numbered list in the chat, numbered the same way as the card, so the user can answer "fix 1 and 3". When the user picks a fix for a live page, offer once to add before-and-after screenshots (take the "before" one before saving).
+If you have the `show_report` tool, the card is part of every check's answer: call it right after the check, before you write the answer in the chat, also when the user asked a question and didn't ask for a chart. Don't wait to be asked. The reference file for each check says what goes in the card; **visual-reporting** has the details. Without the tool, or where no card shows (Claude Code, the mobile app), the chat answer is the whole report. Keep the one-line summary and the numbered list in the chat, numbered the same way as the card, so the user can answer "fix 1 and 3". When the user picks a fix for a live page, offer once to add before-and-after screenshots (take the "before" one before saving).
 
 ## Let the user decide
 

@@ -57,7 +57,7 @@ Under the table, in one line each, only if there are any:
 - changes without a source;
 - that only changes made with the assistant are listed, and edits made directly in WordPress are in each page's **Revisions**. Say this once.
 
-Also show it as a `change-log` report with **visual-reporting**: the totals, a timeline of the changes and the same table. Reviewers can read it at a glance, and the table stays in the chat to copy.
+Without waiting to be asked, if you have `show_report`, call it before your chat answer to show it as a `change-log` report (**visual-reporting** has the details): the totals, a timeline of the changes and the same table. Reviewers can read it at a glance, and the table stays in the chat to copy.
 
 ## Step 4 · Offer next steps
 
