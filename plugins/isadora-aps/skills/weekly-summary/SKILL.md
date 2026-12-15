@@ -53,7 +53,7 @@ Use this shape, keeping only sections with something in them:
 
 End with one or two suggested next steps the user can say yes to, using the matching skill: **write-post** to finish or publish a draft, **edit-page-text** to fix out-of-date text, **site-notice** to remove a notice, **seo-check** for a full check of one page, **content-health** to check facts, links or content that needs attention.
 
-In Claude on the web or the desktop app, also show the summary as a `weekly` report with **visual-reporting**: the numbers as tiles, and the out-of-date and worth-a-look items as a short list.
+Without waiting to be asked, if you have `show_report`, call it before your chat answer to show the summary as a `weekly` report (**visual-reporting** has the details): the numbers as tiles, and the out-of-date and worth-a-look items as a short list.
 
 If nothing happened in the period, say so in one friendly line and suggest one useful thing to do, e.g. writing a short news post.
 

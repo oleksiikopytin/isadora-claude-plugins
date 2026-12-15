@@ -1,5 +1,5 @@
 {
   "name": "isadora-aps",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Connect Claude to the APS Payroll website and work with it in plain words: change text, write posts, check links and facts, keep payroll, tax and HR figures current when rules change, and turn customer wins into case studies."
 }

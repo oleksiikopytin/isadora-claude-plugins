@@ -34,6 +34,8 @@ Then:
 | is in Claude Code or the mobile app, or says they see no card | the same report in markdown: `references/markdown-fallback.md` |
 | wants to share it (a manager, a client, an email) | the card first, then offer a page or document they can share (a Claude artifact or doc), or the markdown version as plain text to paste |
 
+The other skills call `show_report` as part of their answer, without waiting for the user to ask for a chart. When the user asked a question ("which links are broken?"), the card comes with the answer.
+
 The `show_report` result says how to answer. Don't repeat the card in the chat: give the one-line answer and the next step.
 
 ## Build the report
@@ -42,7 +44,7 @@ Read `references/report-spec.md` and use the recipe for the kind of result:
 
 | Result | Kind | Blocks |
 |---|---|---|
-| Link check (**content-health**) | `link-check` | KPI tiles, a donut by status, pages ranked by problems, buttons |
+| Link check (**content-health**) | `link-check` | KPI tiles, a donut by status, links now going to another company, links that don't open, pages ranked by problems, buttons |
 | Content that needs attention | `content-overview` | KPI tiles, a bar per kind of content, waiting suggestions by priority |
 | Facts, text improvements, payroll figures | `suggestions` | KPI tiles by priority, a before/after card per suggestion with its source, buttons |
 | Check a page for Google (**seo-check**) | `seo-scorecard` | a checklist, a Google preview now and suggested |

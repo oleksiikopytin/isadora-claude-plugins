@@ -24,7 +24,7 @@ Then, only the sections that have something:
 
 Say how long ago in words ("2 years ago", "8 months ago"), not dates.
 
-Also show it as a `content-overview` report with **visual-reporting**: how much of each kind of content is up to date, not updated for a long time, or left out, and the waiting suggestions by priority.
+Without waiting to be asked, if you have `show_report`, call it before your chat answer to show it as a `content-overview` report (**visual-reporting** has the details): how much of each kind of content is up to date, not updated for a long time, or left out, and the waiting suggestions by priority.
 
 Add one sentence, so the list isn't read as a list of mistakes: *"Being old doesn't mean being wrong. These are just the best places to look first."*
 
