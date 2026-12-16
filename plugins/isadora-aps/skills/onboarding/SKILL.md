@@ -37,6 +37,7 @@ Call `site_overview` once per conversation, before answering. It shows nothing t
 - `site`: the site name, address and the user's name;
 - `types`: what kinds of content the site has, with how many are published and in draft;
 - `fieldsByType` and `terms`: the extra fields and the topics or categories of each kind of content;
+- `templates` in `types`, with `fieldsByTemplate` and `fieldGroups`: the page layouts (e.g. **Flexible global page**, **Pricing page**) and the sections each one has; `conditionalFields`: extra fields that appear only on some pages or in some categories;
 - `guidelines`: the site's own writing rules (they come first, before general advice);
 - `docs`: the site's help articles, and `helpNewUrl`: the link for adding a new one;
 - `drafts`: drafts you made for the user earlier;
@@ -57,13 +58,15 @@ One or two lines:
 
 Show a short menu. Include only groups and items that really work right now: check which website tools are connected and which website skills are installed. Each item gets one example sentence the user could type, using the site's real names (kinds of content, page titles, topics).
 
-**✏️ Change things on the site** (**edit-page-text**, **undo-change**)
+**✏️ Change things on the site** (**edit-page-text**, **edit-page-sections**, **undo-change**)
 - Change text on a page: *"Change our phone number on the Contacts page"*
 - Update details everywhere: *"We moved to a new address, update it everywhere"*
+- Change the sections of a page: *"Add a questions block to the Careers page"* (only when pages can be read: `page` is in `freshness.types`)
 - Undo a change: *"Put back what was on the Contacts page yesterday"*
 
-**📝 Write something new** (**write-post**, **site-notice**, **add-photos**, **social-post**)
+**📝 Write something new** (**write-post**, **build-page**, **site-notice**, **add-photos**, **social-post**)
 - Write a post or a Case Study as a draft: *"Write a short Insight about our new office"*
+- Build a new page on the right layout: *"Make a landing page for our March webinar"* (only if `site_overview` lists page `templates`)
 - Add a temporary notice: *"Add a holiday notice to the home page"*
 - Add photos: *"Add this photo to the top of the About us page"*
 - Social media posts: *"Make a LinkedIn post from our latest Insight"*
@@ -86,10 +89,12 @@ Show a short menu. Include only groups and items that really work right now: che
 - Charts of a check: *"Show our link check as a chart"*
 - Before-and-after screenshots of a change, desktop and mobile: *"Show me the Contacts page before and after"* (only with Claude in Chrome and `site_capture_prepare`)
 
-**🧩 Made for APS** (**regulation-watch**, **case-study-builder**)
+**🧩 Made for APS** (**regulation-watch**, **case-study-builder**, **add-testimonial**, **partner-listing**)
 - Update payroll, tax and HR figures after a rule change: *"The new Social Security wage base is out, update our site"*
 - Year-end check of figures: *"Is our year-end content ready for January?"*
 - Turn a customer win into a Case Study: *"Make a case study from these call notes"*
+- Add a customer testimonial, written, audio or video: *"Add this quote from Katie C. as a testimonial"*
+- Add or update a partner or integration: *"We now have a 360 integration with Empower, add it to the directory"*
 
 If content checks are turned off (`freshness.enabled` is false), leave out that group. If the user asks about it, say an administrator can turn it on in **Settings → Website Assistant** (link: `freshness.settingsUrl`).
 
@@ -115,11 +120,11 @@ If the user is in Claude on the web or the desktop app, you may add one short li
 
 | The user asks | Do this |
 |---|---|
-| "How is our site organised?" | Explain from `types`, `fieldsByType` and `terms` in plain words: each kind of content, what it's for, its extra fields and its topics. No technical names. |
+| "How is our site organised?" | Explain from `types`, `fieldsByType`, `fieldsByTemplate` and `terms` in plain words: each kind of content, what it's for, its extra fields and its topics, and for pages the main layouts and how many pages use each (most APS pages are built from blocks on the **Flexible global page** layout). No technical names. |
 | "How do I … in WordPress?" | Search the help articles (`site_help_article`), read the best one and walk the user through its steps. If there is none, say so, answer from what you know about the site, and suggest adding an article (link `helpNewUrl`). |
 | "What are our writing rules?" | Summarise `guidelines` in five short points. |
 | A number from your suggestions | Do that suggestion. |
-| Anything else | Use the matching skill: **content-health**, **edit-page-text**, **write-post**, **undo-change**, **site-notice**, **add-photos**, **seo-check**, **social-post**, **weekly-summary**, **change-report**, **visual-reporting**, **regulation-watch** or **case-study-builder**. |
+| Anything else | Use the matching skill: **content-health**, **edit-page-text**, **edit-page-sections**, **write-post**, **build-page**, **undo-change**, **site-notice**, **add-photos**, **seo-check**, **social-post**, **weekly-summary**, **change-report**, **visual-reporting**, **regulation-watch**, **case-study-builder**, **add-testimonial** or **partner-listing**. |
 
 ## Never
 

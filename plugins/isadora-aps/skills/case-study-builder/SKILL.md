@@ -36,7 +36,7 @@ Work these out from what the user gave you, and ask only for what is missing:
 ## Step 2 · Check what's already on the site
 
 1. **Existing Case Study.** Run `site_content_inventory` with `search` for the customer's name in Case Studies. If one exists, show it and ask: update that one (use **edit-page-text** or a draft copy), or write a new one?
-2. **Testimonial.** Search Testimonials for the customer's name. If there is one, read it and offer to use its quote **word for word** with its attribution. Never change the words of a quote.
+2. **Testimonial.** Search Testimonials for the customer's name. If there is one, read it and offer to use its quote **word for word** with its attribution. Never change the words of a quote. If there is none and the user gave the customer's own words, offer once to also save them as a testimonial with the **add-testimonial** skill, so other pages can show it.
 3. **Logo.** Use `site_find_media` with the customer's name. If you find a logo, show its name and use it. If not, ask the user to upload the logo in WordPress (**Media → Add New**) and tell you its name, or leave it out.
 
 ## Step 3 · Copy the layout of an existing Case Study

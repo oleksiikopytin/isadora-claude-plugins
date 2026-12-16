@@ -19,8 +19,10 @@ Claude will guide you step by step: your site address, your personal key, and ad
 | See what's possible | "What can you do with my website?" |
 | Interactive welcome card with buttons | "Show me the interactive overview" |
 | Change text on a page | "Change our phone number on the Contacts page" |
+| Change the sections of a page | "Add a questions block to the Careers page" |
 | Update details everywhere | "We moved to a new office, update the address everywhere" |
 | Write a post or news item | "Write a short post: we're closed from December 31 to January 2" |
+| Build a new page | "Make a landing page for our March webinar" |
 | Undo a change | "Put back what was on the Contacts page yesterday" |
 | Add a temporary notice | "Add a holiday notice to the home page" |
 | Add photos | "Add this photo to the top of the About us page" |
@@ -37,24 +39,26 @@ Claude will guide you step by step: your site address, your personal key, and ad
 | Update figures after a rule change | "The 2027 Social Security wage base is out, update our site" |
 | Year-end check of payroll and tax figures | "Is our year-end content ready for January?" |
 | Turn a customer win into a Case Study | "Make a case study from these call notes" |
+| Add a customer testimonial | "Add this quote from Katie C. as a testimonial" |
+| Add or update a partner listing | "We now have a 360 integration with Empower, add it to the directory" |
 
 ## Before using
 
 An administrator should, in WordPress under **Settings → Website Assistant → Content freshness**:
 
-- tick **Posts**, **Glossary**, **Case Studies**, **Testimonials**, **Partners**, **Products** and **Industries**;
+- tick **Pages**, **Posts**, **Glossary**, **Case Studies**, **Testimonials**, **Partners**, **Products** and **Industries**. Without **Pages**, Claude can't read or change any page (text, sections, notices, photos, SEO);
 - add the official sources: `irs.gov`, `ssa.gov`, `dol.gov`, `healthcare.gov`, `cms.gov`.
 
 The content checks (links, facts, content that needs attention, improving text) and the payroll figures check only work on the content types ticked there.
 
 Charts and before-and-after screenshots need the newer website plugin (the `show_report` and `site_capture_prepare` tools). Screenshots are taken in your own browser with Claude in Chrome and kept on your website for 30 days; no outside service is used.
 
-The skills work best with the newer website plugin on the server, which has text inside page sections, send-for-review, the change log and earlier versions. With an older one they still work, but text inside page sections has to be changed by hand in WordPress.
+The skills work best with the newer website plugin on the server, which has text inside page sections, page layouts and their sections, send-for-review, the change log and earlier versions. Building pages on a layout and changing sections need the version with page templates (`templates` and `fieldsByTemplate` in the site overview). With an older one they still work, but text inside page sections has to be changed by hand in WordPress.
 
 ## Safe by default
 
 - Claude shows every change before saving and waits for your yes.
-- New posts and Case Studies are saved as drafts. Claude never publishes: you publish in WordPress when you're happy with it.
+- New posts, pages, Case Studies, testimonials and partner listings are saved as drafts. Claude never publishes: you publish in WordPress when you're happy with it.
 - Fixes from a content check go on the live page only after your yes, or into a draft copy, which can be sent to a reviewer first. Every change can be undone, and every change made with Claude is listed in the change report.
 - Every payroll, tax or HR figure is checked against an official source before it's changed.
 - Claude never deletes pages, posts or photos.
@@ -67,7 +71,9 @@ The skills work best with the newer website plugin on the server, which has text
 | connect-website | Connects Claude to your website |
 | onboarding | Shows what you can ask, with examples, or an interactive welcome card |
 | edit-page-text | Changes text on pages and posts, including text inside page sections |
+| edit-page-sections | Adds, removes and moves sections and list items, changes buttons, photos and options in sections, and switches a page's layout, with a preview first |
 | write-post | Writes posts and saves them as drafts, or sends them for review |
+| build-page | Builds a new page on the right layout, starting from a similar page, and saves it as a draft or sends it for review |
 | undo-change | Puts back earlier text or a whole earlier version, with a preview first |
 | site-notice | Adds or removes temporary notices |
 | add-photos | Places photos from your site on pages and posts, and writes their descriptions |
@@ -79,6 +85,8 @@ The skills work best with the newer website plugin on the server, which has text
 | content-health | Finds broken links, outdated facts and content that needs attention, and suggests improvements |
 | regulation-watch | Finds old payroll, tax and HR figures across the site, checks them against official sources, and fixes them live or sends draft copies for compliance review, including text inside page sections, and gives a change log for sign-off |
 | case-study-builder | Writes a Case Study in the site's own layout from notes, reusing real testimonials and logos, and saves it as a draft or sends it for review |
+| add-testimonial | Adds a written, audio or video customer testimonial in the customer's own words, with the right topics, as a draft, and fixes existing ones |
+| partner-listing | Adds partners and integrations to the directory in the site's standard wording, updates existing listings, and finds listings with missing logos, categories or links |
 
 Some skills keep detailed steps in a `references/` folder next to their `SKILL.md` (for example, one file per check in **content-health**).
 

@@ -1,6 +1,6 @@
 ---
 name: write-post
-description: Use when the user wants to write, draft or publish a new blog post, news item or article on their website, or turn notes, a topic or an announcement into a post.
+description: Use when the user wants to write, draft or publish a new blog post, news item, Insight, Guide, article or glossary term on their website, or turn notes, a topic or an announcement into a post. For a new landing or campaign page, use **build-page**; for a Case Study, **case-study-builder**.
 ---
 
 # Write a post for the website
@@ -32,6 +32,8 @@ If the user already gave enough to write, don't ask. Go to Step 2.
 - Read two or three recent posts on the site to match their tone, language and length.
 - Write the post in the language the site's posts use, unless the user asks for another.
 - Look at the existing categories and tags. Prefer existing ones; suggest a new one only if nothing fits.
+- Some extra fields appear only in some categories (`conditionalFields` in `site_overview`). On APS, posts in **Insights** and in **Guides** each have their own extra fields (see `fieldGroups["Insights"]` and `fieldGroups["Guide"]`), on top of the fields every post has (`fieldsByType["post"]`). Fill the ones that fit the post.
+- A **glossary term** is its own kind of content (`glossary`), with its own categories and tags: a short, plain definition first, then a little more detail. Read one or two existing terms to match them.
 
 ## Step 3 · Write the draft in the chat
 
@@ -50,7 +52,7 @@ Make any changes the user asks for and show the updated parts.
 
 - Save the post as a **draft** with `site_create_draft`. Never publish in this step.
 - If someone else approves posts before they go out, and the tool offers a `status` option, offer to send it for review: `status: "pending"` and a short `review_note`. It then waits under **Pending** in WordPress, with the note at the top of its editor.
-- Set the title, text, summary, category and tags.
+- Set the title, text, summary, category and tags (`terms`), and the extra fields (`fields`). Give the category in the same call as the fields that depend on it: the site adds those fields only once the post is in that category. If the tool warns "Unknown field", the field isn't part of this kind of post or category: fix the name from the list in the warning, or leave it out and say so.
 - For the main photo, follow the **add-photos** skill. The tools can use a photo that is already on the site as the post's main photo. They can't upload a photo sent in the chat: ask the user to upload it in WordPress (**Media → Add New**) first and tell you its name, or add it themselves after saving.
 - After saving, check the result: read the post back if the tools can read this kind of content. Otherwise check what the save returned.
 - Share the preview link and say it is not visible to visitors yet.

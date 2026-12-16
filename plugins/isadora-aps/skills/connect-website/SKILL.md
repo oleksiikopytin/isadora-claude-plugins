@@ -24,8 +24,8 @@ Ask for the address of their WordPress site, e.g. `example.com` or `https://exam
 
 From the answer, work out:
 
-- **Host**: remove `http://` or `https://`, any path, query or trailing slash, and lowercase it. Keep `www.` if the user gave it. Example: `https://Isadoradev26.wpenginepowered.com/wp-admin/` → `isadoradev26.wpenginepowered.com`.
-- **Site name**: the first part of the host (skip a leading `www.`), with its first letter capitalised. Example: `isadoradev26.wpenginepowered.com` → `Isadoradev26`.
+- **Host**: remove `http://` or `https://`, any path, query or trailing slash, and lowercase it. Keep `www.` if the user gave it. Example: `https://Example.com/wp-admin/` → `example.com`.
+- **Site name**: the first part of the host (skip a leading `www.`), with its first letter capitalised. Example: `example.com` → `Example`.
 
 If the address is unclear or does not look like a domain, ask again. Briefly repeat the host back so the user can confirm it.
 
@@ -42,10 +42,10 @@ https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=
 ```
 
 - `{HOST}` goes in as is (letters, digits, dots and hyphens need no encoding). If the site name contains spaces, write them as `%20`.
-- Example for `isadoradev26.wpenginepowered.com`:
+- Example for `example.com`:
 
 ```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Isadoradev26%20MCP&connectorUrl=https%3A%2F%2Fisadoradev26.wpenginepowered.com%2Fwp-json%2Fmcp%2Fwebsite-assistant
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Example%20MCP&connectorUrl=https%3A%2F%2Fexample.com%2Fwp-json%2Fmcp%2Fwebsite-assistant
 ```
 
 - Show the full, finished link in a code block, so the user can copy it with one click. Do not shorten it.

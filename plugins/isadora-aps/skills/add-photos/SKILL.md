@@ -16,6 +16,7 @@ description: Use when the user wants to add, replace or describe photos or image
   | Find photos already on the site (`site_find_media`) and show their names and descriptions | Upload a photo sent in the chat |
   | Use a photo already on the site as the main photo of a **new** draft (`site_create_draft`) | Change the main photo of a page or post that already exists |
   | Put a photo already on the site into the text of a page or post, with its description (`site_update_post`) | Change the description saved with the photo itself, for the whole site |
+  | Swap or add a photo inside a page section, e.g. the top banner or a card (`site_update_post` → `changes.fields`, see **edit-page-sections**) | |
 
   If the tools offer more than this (for example an upload tool), use it.
 
@@ -63,7 +64,8 @@ If the page is published, say the photo will be live once saved.
 ## Step 5 · Place it
 
 - Place the photo only after the user's yes.
-- **In the text of a page or post**: with `site_update_post`, insert the photo at the agreed place as an image with its address from `site_find_media` and the description from Step 3. Use a `replacements` change anchored on the nearby text. The first call shows a preview; save with the token after the yes. This works only for pages whose main text the tools can change: kinds of content ticked for checks, and pages not built entirely from page sections.
+- **In the text of a page or post**: with `site_update_post`, insert the photo at the agreed place as an image with its address from `site_find_media` and the description from Step 3. Use a `replacements` change anchored on the nearby text. The first call shows a preview; save with the token after the yes. This works only for pages whose main text the tools can change and is shown on the page: kinds of content ticked for checks, and pages not built entirely from page sections.
+- **Inside a page section** (most APS pages are built from sections, e.g. "Hero › Image"): read the page with `site_content_get`, find the photo's place in its `fields` (a part whose format is a photo number), and follow **edit-page-sections**: save the whole section with the new photo's number from `site_find_media`, everything else in it unchanged. The description of a photo in a section is the one saved with the photo itself; if it is missing, say so (see "Fixing missing descriptions").
 - **As the main photo of a new draft**: pass its ID as `featured_image` to `site_create_draft` (see **write-post**).
 - **As the main photo of an existing page or post**: the tools can't do this. Give the photo's name and say where to set it in WordPress (**Featured image** in the page editor).
 - Change only what was agreed. Keep the rest of the page exactly as it was.
@@ -100,6 +102,6 @@ If the user asks to fix photo descriptions on a page or the whole site:
 |---|---|
 | Photo too large or wrong format | Say so and ask for a JPG or PNG under about 5 MB, or a smaller version. |
 | Upload not possible from the chat | Ask the user to upload it in WordPress (**Media → Add New**) and tell you the file name. |
-| Page can't be edited safely (e.g. built from page sections or a page builder) | Say so, and suggest the site administrator places it. Give the photo's name and the description to use. |
+| Page built from sections | Place the photo in the section (Step 5, **edit-page-sections**). If the section has no place for a photo, say so, and suggest the site administrator places it. Give the photo's name and the description to use. |
 | Not allowed (403) | The user's account may not have permission. Ask them to check with the site administrator. |
 | Key rejected (401) | The key may have expired. Use the **connect-website** skill to create a new one. |

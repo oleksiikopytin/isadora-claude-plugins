@@ -41,7 +41,9 @@ If the site has a special notice or banner feature the tools can use, offer it a
 - the page's main text (`content`) isn't empty;
 - that text is what visitors see at the top of the page.
 
-Many sites build the home page from page sections instead: the main text is empty or unused, and the page is made of extra fields. A notice added to the main text of such a page would not show. In that case, say so in one line, and recommend a news post (option 2). Also mention that the site's developer can add a banner area the assistant can use later.
+Many sites build the home page from page sections instead: the main text is empty or unused, and the page is made of extra fields. The APS home page is like this (its layout, `templateName`, is **Front page**, with sections such as the top banner, services and a call to action). A notice added to the main text of such a page would not show. In that case, say so in one line, and recommend a news post (option 2). Also mention that the site's developer can add a banner area the assistant can use later.
+
+Only if the user insists on the home page: offer to add one short line to the text of its top banner (see **edit-page-text**; the text is in `sectionTexts`, e.g. "Hero › Description"), and say that this changes the banner's own text, has no hidden markers, and must be put back by hand later (note the original text, so **undo-change** or you can restore it).
 
 ## Step 3 · Write and show the notice
 

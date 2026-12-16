@@ -19,7 +19,7 @@ Put this section first, right after the `# Title`, word for word:
 
 Without it, a skill tries to work without the connector and fails in confusing ways.
 
-- Don't name a specific site (e.g. Isadoradev26) in the guard. The connector is named after each client's site (`<Site> MCP`), so a site name would stop the guard from matching other clients' connectors.
+- Don't name a specific site in the guard. The connector is named after each client's site (`<Site> MCP`), so a site name would stop the guard from matching other clients' connectors.
 - Only **connect-website** itself has no guard.
 - Skills that only explain things can offer to connect instead of stopping (see **onboarding**).
 
