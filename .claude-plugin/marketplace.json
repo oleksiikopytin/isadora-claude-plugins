@@ -5,9 +5,9 @@
   },
   "plugins": [
     {
-      "name": "isadora-aps",
-      "source": "./plugins/isadora-aps",
-      "description": "Connect Claude to the APS Payroll website and work with it in plain words: change text and page sections, write posts, build new pages, check links and facts, keep payroll, tax and HR figures current when rules change, turn customer wins into case studies and testimonials, and keep the partner directory current."
+      "name": "isadora-website",
+      "source": "./plugins/isadora-website",
+      "description": "Connect Claude to any WordPress website with the Website Assistant plugin and work with it in plain words: change text and page sections, write posts, add entries of the site's own content types, build new pages on the site's own layouts, add photos and notices, check SEO, links and facts, and report on changes."
     }
   ]
 }

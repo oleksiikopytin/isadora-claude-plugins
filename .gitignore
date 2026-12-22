@@ -1,0 +1,43 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows / Linux
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*~
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# Claude Code: local settings and session files
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
+# Secrets and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node (if scripts or tooling are added later)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Logs, temp files and archives
+*.log
+*.tmp
+tmp/
+*.zip
